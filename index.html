@@ -7,7 +7,7 @@
 <meta name="description" content="JevanMitra: skip the queue, order smart, eat within your budget. Smart canteen ordering for Rajarshi Shahu Mahavidyalaya, Latur." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
 <!-- ============ HEADER ============ -->
 <header class="site-header">
   <a class="brand" href="#top" aria-label="JevanMitra home">
-    <span class="brand-mark" aria-hidden="true">🍽️</span>
+    <span class="brand-mark" aria-hidden="true">JM</span>
     <span class="brand-text">
       <strong>JevanMitra</strong>
       <small>RSML Smart Canteen</small>
@@ -31,10 +31,10 @@
 
   <div class="header-actions">
     <button id="markingToggle" class="btn btn-ghost btn-small" type="button" aria-pressed="true" title="Show or hide the improvement markings">
-      ✦ Markings: ON
+      Markings: ON
     </button>
     <button id="cartButton" class="btn btn-primary btn-small" type="button" aria-label="Open cart">
-      🛒 Cart <span id="cartBadge" class="cart-badge" hidden>0</span>
+      Cart <span id="cartBadge" class="cart-badge" hidden>0</span>
     </button>
   </div>
 </header>
@@ -44,15 +44,15 @@
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Rajarshi Shahu Mahavidyalaya, Latur</p>
-      <h1>Skip the queue.<br />Order smart.<br /><span class="text-gradient">Eat within your budget.</span></h1>
+      <p class="eyebrow">Rajarshi Shahu Mahavidyalaya, Latur</p>
+      <h1>Skip the queue.<br />Order smart.<br /><span class="text-accent">Eat within your budget.</span></h1>
       <p class="hero-sub">JevanMitra shows the live counter menu with clear prices, sold-out status and an AI Budget Meal Builder — so your break is spent eating, not standing in line.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-large" href="#menu">Order Now →</a>
-        <a class="btn btn-secondary btn-large" href="#ai-builder">✨ Try AI Meal Builder</a>
+        <a class="btn btn-primary btn-large" href="#menu">Order Now</a>
+        <a class="btn btn-secondary btn-large" href="#ai-builder">Try AI Meal Builder</a>
       </div>
       <ul class="hero-stats" aria-label="Canteen highlights">
-        <li><strong>20</strong><span>menu items</span></li>
+        <li><strong>21</strong><span>menu items</span></li>
         <li><strong>2</strong><span>cashless counters</span></li>
         <li><strong>₹10</strong><span>starting price</span></li>
       </ul>
@@ -60,7 +60,7 @@
 
     <div class="hero-visual" aria-hidden="true">
       <div class="thali-card">
-        <span class="top-tag tag-bestseller">★ Bestseller</span>
+        <span class="top-tag tag-bestseller">Bestseller</span>
         <div class="thali-emoji">🍛</div>
         <h3>फुल जेवण <span>Full Jevan</span></h3>
         <p>Complete thali — the filling student favourite.</p>
@@ -68,7 +68,7 @@
       </div>
       <div class="float-card float-1"><span class="top-tag tag-ai">AI Pick</span> पोहे + चहा = <strong>₹35</strong></div>
       <div class="float-card float-2"><span class="top-tag tag-quick">Quick</span> Token <strong>JM-1042</strong> • Ready in ~5 min</div>
-      <div class="float-card float-3">🟢 Cashless 1 • <strong>Open</strong></div>
+      <div class="float-card float-3">Cashless 1 • <strong>Open</strong></div>
     </div>
   </section>
 
@@ -85,14 +85,14 @@
     <div class="counter-grid" role="radiogroup" aria-label="Select counter">
       <button class="counter-card is-selected" type="button" role="radio" aria-checked="true" data-counter="Cashless 1">
         <span class="top-tag tag-open">● Open</span>
-        <span class="counter-icon">🧾</span>
+        <span class="counter-icon">Counter 01</span>
         <strong>Cashless 1</strong>
         <small>Order food &amp; beverages</small>
         <span class="counter-check">✓ Selected</span>
       </button>
       <button class="counter-card" type="button" role="radio" aria-checked="false" data-counter="Cashless 2">
         <span class="top-tag tag-open">● Open</span>
-        <span class="counter-icon">🧾</span>
+        <span class="counter-icon">Counter 02</span>
         <strong>Cashless 2</strong>
         <small>Order food &amp; beverages</small>
         <span class="counter-check">Tap to select</span>
@@ -112,8 +112,7 @@
 
     <div class="menu-tools">
       <label class="search-box">
-        <span aria-hidden="true">🔍</span>
-        <input id="searchInput" type="search" placeholder="Search pohe, dosa, chai, thali…" aria-label="Search menu items" />
+          <input id="searchInput" type="search" placeholder="Search pohe, dosa, chai, thali…" aria-label="Search menu items" />
       </label>
       <div class="chip-row" id="categoryChips" role="tablist" aria-label="Menu categories">
         <button class="filter-chip is-active" type="button" data-category="All">All</button>
@@ -136,7 +135,7 @@
     <p id="menuResultInfo" class="result-info" role="status"></p>
     <div id="menuGrid" class="menu-grid"></div>
     <div id="menuEmpty" class="empty-state" hidden>
-      <div class="empty-emoji">🍽️</div>
+      <div class="empty-emoji">Menu</div>
       <h3>No items found</h3>
       <p>Try a different search or category.</p>
       <button class="btn btn-secondary" type="button" id="clearFilters">Clear search &amp; filters</button>
@@ -147,7 +146,7 @@
   <section class="section ai-section" id="ai-builder">
     <div class="section-head">
       <div>
-        <h2>✨ AI Budget Meal Builder</h2>
+        <h2>AI Budget Meal Builder</h2>
         <p>Tell us your budget and mood. We build the best combo from items available right now — sold-out items are never suggested.</p>
       </div>
       <span class="marking marking-new" data-marking>✦ NEW — AI feature</span>
@@ -163,19 +162,19 @@
 
         <p class="ai-label">I want something…</p>
         <div class="chip-row" id="preferenceChips">
-          <button class="filter-chip is-active" type="button" data-preference="balanced">⚖️ Balanced</button>
-          <button class="filter-chip" type="button" data-preference="light">🪶 Light</button>
-          <button class="filter-chip" type="button" data-preference="filling">🍛 Filling</button>
-          <button class="filter-chip" type="button" data-preference="drink">☕ With a drink</button>
+          <button class="filter-chip is-active" type="button" data-preference="balanced">Balanced</button>
+          <button class="filter-chip" type="button" data-preference="light">Light</button>
+          <button class="filter-chip" type="button" data-preference="filling">Filling</button>
+          <button class="filter-chip" type="button" data-preference="drink">With a drink</button>
         </div>
 
-        <button id="buildMealButton" class="btn btn-primary btn-large btn-block" type="button">✨ Build My Meal</button>
+        <button id="buildMealButton" class="btn btn-primary btn-large btn-block" type="button">Build My Meal</button>
         <p class="ai-note">Smart optimisation over the live menu: budget, availability, category balance and your preference.</p>
       </div>
 
       <div class="ai-result" id="aiResult" aria-live="polite">
         <div class="ai-placeholder">
-          <div class="empty-emoji">🤖</div>
+          <div class="empty-emoji">AI</div>
           <h3>Your meal combo will appear here</h3>
           <p>Example: ₹50 + Light → इडली (Idli) ₹35 + कॉफी (Coffee) ₹10 = ₹45</p>
         </div>
@@ -194,7 +193,7 @@
     </div>
     <div id="ordersList" class="orders-list"></div>
     <div id="ordersEmpty" class="empty-state">
-      <div class="empty-emoji">🧾</div>
+      <div class="empty-emoji">Orders</div>
       <h3>No orders yet</h3>
       <p>Add items from the menu and place your first order.</p>
       <a class="btn btn-secondary" href="#menu">Browse Menu</a>
@@ -241,13 +240,13 @@
   </div>
   <div id="cartItems" class="cart-items"></div>
   <div id="cartEmpty" class="empty-state">
-    <div class="empty-emoji">🛒</div>
+    <div class="empty-emoji">Cart</div>
     <h3>Cart is empty</h3>
     <p>Add something tasty from the menu.</p>
   </div>
   <div class="cart-foot" id="cartFoot" hidden>
     <div class="cart-total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
-    <button id="checkoutButton" class="btn btn-primary btn-large btn-block" type="button">Place Order → Get Token</button>
+    <button id="checkoutButton" class="btn btn-primary btn-large btn-block" type="button">Place Order and Get Token</button>
     <p class="cart-note">Demo checkout — no real payment is taken.</p>
   </div>
 </aside>

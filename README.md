@@ -22,7 +22,7 @@ Its AI Budget Meal Builder recommends suitable food combinations based on studen
 
 ## Design
 
-- Light, professional theme: warm ivory background, deep teal primary colour, saffron-amber accent, soft mint surfaces. No heavy dark colours.
+- Light, professional theme: warm off-white background, deep institutional green primary colour and a muted ochre accent. Flat colours only — no neon gradients or glow effects, and no heavy dark colours.
 - All buttons, chips and tags use the same theme colours.
 - Animations are built with the **GSAP** library (with ScrollTrigger): hero entrance, floating cards, staggered menu cards, AI combo reveal and order-status progress. Animations respect `prefers-reduced-motion`, and the app still works if the GSAP CDN is unavailable.
 - Fully responsive for mobile and desktop.

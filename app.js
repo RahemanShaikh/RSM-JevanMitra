@@ -11,33 +11,33 @@
    filling/light/drink scores (0-3) power the AI Budget Meal Builder. */
 const MENU = [
   // Breakfast
-  { id: "idli",       mr: "इडली",            en: "Idli",            price: 35, category: "Breakfast", emoji: "🍥", tag: "★ Popular",    tagClass: "tag-popular",    desc: "Soft steamed idli with chutney — light and quick.", prep: "~5 min",  available: true,  light: 3, filling: 1, drink: 0, popularity: 8 },
+  { id: "idli",       mr: "इडली",            en: "Idli",            price: 35, category: "Breakfast", emoji: "🍥", tag: "Popular",    tagClass: "tag-popular",    desc: "Soft steamed idli with chutney — light and quick.", prep: "~5 min",  available: true,  light: 3, filling: 1, drink: 0, popularity: 8 },
   { id: "uttappa",    mr: "उत्तप्पा",         en: "Uttappa",         price: 45, category: "Breakfast", emoji: "🥞", tag: "Filling",      tagClass: "tag-filling",    desc: "Thick, fluffy uttappa that keeps you full.",        prep: "~8 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 6 },
-  { id: "kat-dosa",   mr: "कट डोसा",          en: "Kat Dosa",        price: 50, category: "Breakfast", emoji: "🌯", tag: "★ Bestseller", tagClass: "tag-bestseller", desc: "Crispy dosa with spicy kat — student favourite.",   prep: "~8 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 10 },
-  { id: "dosa",       mr: "डोसा",             en: "Dosa",            price: 40, category: "Breakfast", emoji: "🫓", tag: "★ Popular",    tagClass: "tag-popular",    desc: "Classic crisp dosa, always a safe choice.",         prep: "~7 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 9 },
-  { id: "dhokla",     mr: "ढोकळा",            en: "Dhokla",          price: 30, category: "Breakfast", emoji: "🍰", tag: "🪶 Light",      tagClass: "tag-quick",      desc: "Soft, spongy and light on the stomach.",            prep: "~3 min",  available: true,  light: 3, filling: 1, drink: 0, popularity: 5 },
-  { id: "pohe",       mr: "पोहे",             en: "Pohe",            price: 25, category: "Breakfast", emoji: "🍚", tag: "💰 Budget Pick", tagClass: "tag-budget",   desc: "Maharashtrian pohe — tasty and pocket-friendly.",   prep: "~4 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 9 },
-  { id: "rice",       mr: "राईस",             en: "Rice",            price: 30, category: "Breakfast", emoji: "🍚", tag: "💰 Budget Pick", tagClass: "tag-budget",   desc: "Simple, filling rice plate.",                       prep: "~5 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 4 },
+  { id: "kat-dosa",   mr: "कट डोसा",          en: "Kat Dosa",        price: 50, category: "Breakfast", emoji: "🌯", tag: "Bestseller", tagClass: "tag-bestseller", desc: "Crispy dosa with spicy kat — student favourite.",   prep: "~8 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 10 },
+  { id: "dosa",       mr: "डोसा",             en: "Dosa",            price: 40, category: "Breakfast", emoji: "🫓", tag: "Popular",    tagClass: "tag-popular",    desc: "Classic crisp dosa, always a safe choice.",         prep: "~7 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 9 },
+  { id: "dhokla",     mr: "ढोकळा",            en: "Dhokla",          price: 30, category: "Breakfast", emoji: "🍰", tag: "Light",      tagClass: "tag-quick",      desc: "Soft, spongy and light on the stomach.",            prep: "~3 min",  available: true,  light: 3, filling: 1, drink: 0, popularity: 5 },
+  { id: "pohe",       mr: "पोहे",             en: "Pohe",            price: 25, category: "Breakfast", emoji: "🍚", tag: "Budget Pick", tagClass: "tag-budget",   desc: "Maharashtrian pohe — tasty and pocket-friendly.",   prep: "~4 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 9 },
+  { id: "rice",       mr: "राईस",             en: "Rice",            price: 30, category: "Breakfast", emoji: "🍚", tag: "Budget Pick", tagClass: "tag-budget",   desc: "Simple, filling rice plate.",                       prep: "~5 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 4 },
 
   // Drinks
-  { id: "coffee",     mr: "कॉफी",             en: "Coffee",          price: 10, category: "Drinks",    emoji: "☕", tag: "💰 Budget Pick", tagClass: "tag-budget",   desc: "Hot coffee to wake up before the next lecture.",    prep: "~2 min",  available: true,  light: 2, filling: 0, drink: 3, popularity: 8 },
-  { id: "coldcoffee", mr: "कोल्डकॉफी",        en: "Cold Coffee",     price: 30, category: "Drinks",    emoji: "🧋", tag: "❄️ Refreshing", tagClass: "tag-refreshing", desc: "Chilled cold coffee — break-time treat.",           prep: "~4 min",  available: true,  light: 1, filling: 1, drink: 3, popularity: 7 },
-  { id: "chai",       mr: "चहा",              en: "Tea (Chai)",      price: 10, category: "Drinks",    emoji: "🍵", tag: "★ Bestseller", tagClass: "tag-bestseller", desc: "Kadak chai — the canteen classic.",                 prep: "~2 min",  available: true,  light: 2, filling: 0, drink: 3, popularity: 10 },
+  { id: "coffee",     mr: "कॉफी",             en: "Coffee",          price: 10, category: "Drinks",    emoji: "☕", tag: "Budget Pick", tagClass: "tag-budget",   desc: "Hot coffee to wake up before the next lecture.",    prep: "~2 min",  available: true,  light: 2, filling: 0, drink: 3, popularity: 8 },
+  { id: "coldcoffee", mr: "कोल्डकॉफी",        en: "Cold Coffee",     price: 30, category: "Drinks",    emoji: "🧋", tag: "Refreshing", tagClass: "tag-refreshing", desc: "Chilled cold coffee — break-time treat.",           prep: "~4 min",  available: true,  light: 1, filling: 1, drink: 3, popularity: 7 },
+  { id: "chai",       mr: "चहा",              en: "Tea (Chai)",      price: 10, category: "Drinks",    emoji: "🍵", tag: "Bestseller", tagClass: "tag-bestseller", desc: "Kadak chai — the canteen classic.",                 prep: "~2 min",  available: true,  light: 2, filling: 0, drink: 3, popularity: 10 },
   { id: "water-1000", mr: "पाणी बॉटल १००० ml", en: "Water Bottle 1000 ml", price: 15, category: "Drinks", emoji: "💧", tag: "Essential", tagClass: "tag-quick",      desc: "1 litre drinking water bottle.",                    prep: "Instant", available: true,  light: 1, filling: 0, drink: 1, popularity: 3 },
   { id: "water-500",  mr: "पाणी बॉटल ५०० ml",  en: "Water Bottle 500 ml",  price: 10, category: "Drinks", emoji: "💧", tag: "Essential", tagClass: "tag-quick",      desc: "500 ml drinking water bottle.",                     prep: "Instant", available: true,  light: 1, filling: 0, drink: 1, popularity: 3 },
   { id: "lassi",      mr: "लस्सी",            en: "Lassi",           price: 27, category: "Drinks",    emoji: "🥛", tag: "Sold Out",     tagClass: "tag-soldout",    desc: "Sweet lassi — back when stock arrives.",            prep: "~3 min",  available: false, light: 1, filling: 1, drink: 3, popularity: 6 },
 
   // Lunch
-  { id: "chapati",    mr: "चपाती - १ नाग",    en: "Chapati (1 pc)",  price: 15, category: "Lunch",     emoji: "🫓", tag: "💰 Budget Pick", tagClass: "tag-budget",   desc: "One soft chapati — pair it with bhaji.",            prep: "~3 min",  available: true,  light: 1, filling: 1, drink: 0, popularity: 5 },
-  { id: "polibhaji",  mr: "पोळीभाजी",         en: "Poli Bhaji",      price: 50, category: "Lunch",     emoji: "🍛", tag: "★ Popular",    tagClass: "tag-popular",    desc: "Chapati with sabzi — proper home-style lunch.",     prep: "~7 min",  available: true,  light: 1, filling: 3, drink: 0, popularity: 8 },
-  { id: "full-jevan", mr: "फुल जेवण",         en: "Full Jevan",      price: 100, category: "Lunch",    emoji: "🍱", tag: "★ Bestseller", tagClass: "tag-bestseller", desc: "Complete thali — maximum filling, full value.",     prep: "~10 min", available: true,  light: 0, filling: 3, drink: 0, popularity: 10 },
-  { id: "bhajivati",  mr: "भाजीवाटी",         en: "Bhaji Vati",      price: 15, category: "Lunch",     emoji: "🥣", tag: "💰 Budget Pick", tagClass: "tag-budget",   desc: "A bowl of sabzi to complete your plate.",           prep: "~3 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 4 },
-  { id: "bhatvaran",  mr: "भातवरण",           en: "Bhat Varan",      price: 40, category: "Lunch",     emoji: "🍚", tag: "🪶 Light",      tagClass: "tag-quick",      desc: "Rice with varan — light, comforting lunch.",        prep: "~6 min",  available: true,  light: 2, filling: 2, drink: 0, popularity: 6 },
+  { id: "chapati",    mr: "चपाती - १ नाग",    en: "Chapati (1 pc)",  price: 15, category: "Lunch",     emoji: "🫓", tag: "Budget Pick", tagClass: "tag-budget",   desc: "One soft chapati — pair it with bhaji.",            prep: "~3 min",  available: true,  light: 1, filling: 1, drink: 0, popularity: 5 },
+  { id: "polibhaji",  mr: "पोळीभाजी",         en: "Poli Bhaji",      price: 50, category: "Lunch",     emoji: "🍛", tag: "Popular",    tagClass: "tag-popular",    desc: "Chapati with sabzi — proper home-style lunch.",     prep: "~7 min",  available: true,  light: 1, filling: 3, drink: 0, popularity: 8 },
+  { id: "full-jevan", mr: "फुल जेवण",         en: "Full Jevan",      price: 100, category: "Lunch",    emoji: "🍱", tag: "Bestseller", tagClass: "tag-bestseller", desc: "Complete thali — maximum filling, full value.",     prep: "~10 min", available: true,  light: 0, filling: 3, drink: 0, popularity: 10 },
+  { id: "bhajivati",  mr: "भाजीवाटी",         en: "Bhaji Vati",      price: 15, category: "Lunch",     emoji: "🥣", tag: "Budget Pick", tagClass: "tag-budget",   desc: "A bowl of sabzi to complete your plate.",           prep: "~3 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 4 },
+  { id: "bhatvaran",  mr: "भातवरण",           en: "Bhat Varan",      price: 40, category: "Lunch",     emoji: "🍚", tag: "Light",      tagClass: "tag-quick",      desc: "Rice with varan — light, comforting lunch.",        prep: "~6 min",  available: true,  light: 2, filling: 2, drink: 0, popularity: 6 },
   { id: "half-jevan", mr: "हाफ जेवण",         en: "Half Jevan",      price: 70, category: "Lunch",     emoji: "🍽️", tag: "Filling",      tagClass: "tag-filling",    desc: "Half thali — filling without overspending.",        prep: "~8 min",  available: true,  light: 0, filling: 3, drink: 0, popularity: 7 },
 
   // Snacks
-  { id: "kachori",    mr: "कचोरी २ नग",       en: "Kachori (2 pc)",  price: 30, category: "Snacks",    emoji: "🥟", tag: "⚡ Quick Bite", tagClass: "tag-quick",      desc: "Crisp, spiced kachori — two pieces.",               prep: "~3 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 7 },
-  { id: "bhel",       mr: "भेळ",              en: "Bhel",            price: 35, category: "Snacks",    emoji: "🥗", tag: "⚡ Quick Bite", tagClass: "tag-quick",      desc: "Tangy, crunchy bhel for a fast break snack.",       prep: "~4 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 7 }
+  { id: "kachori",    mr: "कचोरी २ नग",       en: "Kachori (2 pc)",  price: 30, category: "Snacks",    emoji: "🥟", tag: "Quick Bite", tagClass: "tag-quick",      desc: "Crisp, spiced kachori — two pieces.",               prep: "~3 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 7 },
+  { id: "bhel",       mr: "भेळ",              en: "Bhel",            price: 35, category: "Snacks",    emoji: "🥗", tag: "Quick Bite", tagClass: "tag-quick",      desc: "Tangy, crunchy bhel for a fast break snack.",       prep: "~4 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 7 }
 ];
 
 const byId = Object.fromEntries(MENU.map(item => [item.id, item]));
@@ -73,7 +73,7 @@ let toastTimer;
 function toast(message) {
   toastEl.textContent = message;
   toastEl.hidden = false;
-  if (window.gsap) gsap.fromTo(toastEl, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: "back.out(1.7)" });
+  if (window.gsap) gsap.fromTo(toastEl, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: "power2.out" });
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
 }
@@ -119,7 +119,7 @@ function renderMenu(animate = true) {
       <p class="item-desc">${item.desc}</p>
       <div class="item-meta">
         <span class="chip chip-mint">${item.category}</span>
-        <span class="chip chip-amber">⏱ ${item.prep}</span>
+        <span class="chip chip-amber">${item.prep}</span>
       </div>
       <div class="item-row">
         <span class="price">${money(item.price)}</span>
@@ -129,8 +129,8 @@ function renderMenu(animate = true) {
 
   if (animate && window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     gsap.fromTo(".menu-card",
-      { y: 26, opacity: 0, scale: .97 },
-      { y: 0, opacity: 1, scale: 1, duration: .5, stagger: .045, ease: "power3.out", overwrite: true, clearProps: "transform" });
+      { y: 12, opacity: 0 },
+      { y: 0, opacity: 1, duration: .38, stagger: .03, ease: "power2.out", overwrite: true, clearProps: "transform" });
   }
 }
 
@@ -299,7 +299,7 @@ function renderMeal() {
 
   const prefLabel = { balanced: "Balanced", light: "Light", filling: "Filling", drink: "With a drink" }[activePreference];
   $("aiResult").innerHTML = `
-    <span class="top-tag tag-ai">✨ AI Pick • ${prefLabel}</span>
+    <span class="top-tag tag-ai">AI Pick • ${prefLabel}</span>
     <div style="height:1.4rem"></div>
     ${result.combo.map(item => `
       <div class="combo-item">
@@ -393,7 +393,7 @@ setInterval(() => { if (orders.length) renderOrders(); }, 5000);
 /* ---------------- Improvement markings toggle ---------------- */
 $("markingToggle").addEventListener("click", () => {
   const off = document.body.classList.toggle("markings-off");
-  $("markingToggle").textContent = off ? "✦ Markings: OFF" : "✦ Markings: ON";
+  $("markingToggle").textContent = off ? "Markings: OFF" : "Markings: ON";
   $("markingToggle").setAttribute("aria-pressed", String(!off));
 });
 
@@ -402,16 +402,14 @@ function initAnimations() {
   if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   gsap.registerPlugin(window.ScrollTrigger);
 
-  gsap.from(".hero-copy > *", { y: 34, opacity: 0, duration: .8, stagger: .1, ease: "power3.out" });
-  gsap.from(".thali-card", { y: 50, opacity: 0, rotate: -3, duration: .9, delay: .25, ease: "back.out(1.4)" });
-  gsap.from(".float-card", { scale: .7, opacity: 0, duration: .6, stagger: .14, delay: .65, ease: "back.out(2)" });
-  gsap.to(".float-1", { y: -10, duration: 2.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
-  gsap.to(".float-2", { y: 9, duration: 2.6, repeat: -1, yoyo: true, ease: "sine.inOut" });
-  gsap.to(".thali-emoji", { rotate: 4, scale: 1.05, duration: 2.4, repeat: -1, yoyo: true, ease: "sine.inOut" });
+  // Calm, professional motion: one gentle entrance, no looping or bouncing effects.
+  gsap.from(".hero-copy > *", { y: 16, opacity: 0, duration: .55, stagger: .06, ease: "power2.out" });
+  gsap.from(".thali-card", { y: 18, opacity: 0, duration: .6, delay: .15, ease: "power2.out" });
+  gsap.from(".float-card", { y: 10, opacity: 0, duration: .45, stagger: .08, delay: .35, ease: "power2.out" });
 
   document.querySelectorAll(".section").forEach(section => {
     gsap.from(section.querySelectorAll(".section-head, .counter-card, .improve-card, .ai-panel"), {
-      y: 36, opacity: 0, duration: .7, stagger: .09, ease: "power3.out",
+      y: 18, opacity: 0, duration: .5, stagger: .06, ease: "power2.out",
       scrollTrigger: { trigger: section, start: "top 82%" }
     });
   });
