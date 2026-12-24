@@ -36,6 +36,7 @@ const MENU = [
   { id: "half-jevan", mr: "हाफ जेवण",         en: "Half Jevan",      price: 70, category: "Lunch",     emoji: "🍽️", tag: "Filling",      tagClass: "tag-filling",    desc: "Half thali — filling without overspending.",        prep: "~8 min",  available: true,  light: 0, filling: 3, drink: 0, popularity: 7 },
 
   // Snacks
+  { id: "kachori",    mr: "कचोरी २ नग",       en: "Kachori (2 pc)",  price: 30, category: "Snacks",    emoji: "🥟", tag: "⚡ Quick Bite", tagClass: "tag-quick",      desc: "Crisp, spiced kachori — two pieces.",               prep: "~3 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 7 },
   { id: "bhel",       mr: "भेळ",              en: "Bhel",            price: 35, category: "Snacks",    emoji: "🥗", tag: "⚡ Quick Bite", tagClass: "tag-quick",      desc: "Tangy, crunchy bhel for a fast break snack.",       prep: "~4 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 7 }
 ];
 

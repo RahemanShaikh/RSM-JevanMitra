@@ -55,7 +55,7 @@ You can also simply open `index.html` in a browser, but running the small local 
 
 ## Honest Demo Notes
 
-- Menu items, categories and prices are referenced from the live RSML canteen website (<https://canteen.rsml.org.in/>) checked on 24 December 2026: 20 items, ₹10–₹100, with लस्सी (Lassi) sold out.
+- Menu items, categories and prices are referenced from the live RSML canteen website (<https://canteen.rsml.org.in/>) checked on 24 December 2026: 21 items, ₹10–₹100, with लस्सी (Lassi) sold out.
 - Top tags, item descriptions and preparation times are demo merchandising data and can be edited in `app.js`.
 - Checkout, payment, live inventory and the admin panel are demo features in this version. Real deployment needs integration with the college canteen system/API.
 - The AI Budget Meal Builder is smart optimisation logic over the live menu data (budget, availability, preference, category balance), presented honestly — it is not a trained machine-learning model.
