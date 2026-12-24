@@ -89,7 +89,12 @@ button { font-family: inherit; cursor: pointer; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-text strong { font-family: var(--font-head); font-size: 1.2rem; }
 .brand-text small { color: var(--muted); font-weight: 600; }
-.main-nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+.main-nav {
+  display: flex; gap: .25rem; flex-wrap: wrap; align-items: center;
+  background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; padding: .3rem;
+}
+.main-nav a { padding: .42rem .8rem; border-radius: 999px; }
+.main-nav a:hover { background: var(--surface); }
 .main-nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
 .main-nav a:hover { color: var(--teal); }
 .header-actions { display: flex; gap: .6rem; align-items: center; }
@@ -147,12 +152,15 @@ body.markings-off .marking { display: none; }
   padding: clamp(2.2rem, 6vw, 4.2rem) 0 1.5rem;
 }
 .eyebrow { font-weight: 700; color: var(--teal-dark); text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; }
-.hero h1 { font-size: clamp(2.1rem, 5vw, 3.35rem); font-weight: 780; letter-spacing: -.025em; }
+.hero h1 { font-size: clamp(2.35rem, 5.6vw, 3.9rem); font-weight: 760; letter-spacing: -.03em; line-height: 1.04; }
+.hero-line { display: block; }
+.reveal-word { display: inline-block; }
 .text-accent { color: var(--teal); }
 .hero-sub { color: var(--muted); font-size: 1.08rem; max-width: 560px; }
 .hero-cta { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.3rem 0 1.8rem; }
-.hero-stats { list-style: none; display: flex; gap: 2rem; padding: 0; margin: 0; flex-wrap: wrap; }
-.hero-stats li { display: flex; flex-direction: column; }
+.hero-stats { list-style: none; display: flex; gap: 0; padding: 1rem 0 0; margin: 0; flex-wrap: wrap; border-top: 1px solid var(--line); }
+.hero-stats li { display: flex; flex-direction: column; padding-right: 1.6rem; margin-right: 1.6rem; border-right: 1px solid var(--line); }
+.hero-stats li:last-child { border-right: 0; }
 .hero-stats strong { font-family: var(--font-head); font-size: 1.5rem; color: var(--teal-dark); }
 .hero-stats span { color: var(--muted); font-size: .85rem; font-weight: 600; }
 
@@ -467,4 +475,34 @@ input[type="range"] { width: 100%; accent-color: var(--teal); height: 34px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Avelion-inspired details, adapted to the light professional theme */
+.btn-arrow span { display: inline-block; transition: transform .18s ease; }
+.btn-arrow:hover span { transform: translate(3px, -3px); }
+.section-label {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .74rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--teal); margin: 0 0 .55rem;
+}
+.marquee {
+  overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: .65rem 0; margin-top: 1.4rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex; align-items: center; gap: 1.4rem; width: max-content;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .76rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); animation: marqueeMove 26s linear infinite; will-change: transform;
+}
+.marquee-track i { color: var(--amber); font-style: normal; }
+@keyframes marqueeMove { to { transform: translateX(-50%); } }
+@media (max-width: 640px) {
+  .marquee { display: none; }
+  .hero h1 { font-size: 2.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }

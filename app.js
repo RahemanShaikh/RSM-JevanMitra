@@ -492,7 +492,10 @@ function initAnimations() {
   gsap.registerPlugin(window.ScrollTrigger);
 
   // Opening: Italian café style coffee entrance, then calm section reveals.
-  gsap.from(".hero-copy > *", { y: 16, opacity: 0, duration: .55, stagger: .06, ease: "power2.out" });
+  gsap.from(".hero-copy > *:not(h1)", { y: 16, opacity: 0, duration: .55, stagger: .06, ease: "power2.out" });
+  // Headline arrives line by line, brightening into place.
+  gsap.fromTo(".hero-line", { y: 26, opacity: .18 },
+    { y: 0, opacity: 1, duration: .8, stagger: .13, ease: "power2.out" });
   const coffeeIntro = gsap.timeline({ defaults: { ease: "power2.out" } });
   coffeeIntro
     .from(".coffee-stage", { y: 26, opacity: 0, duration: .6 })
@@ -515,6 +518,18 @@ function initAnimations() {
     .to(".bean-3", { y: -12, x: 6, rotate: 18, ease: "none" }, 0)
     .to(".coffee-arch", { y: 18, opacity: .55, ease: "none" }, 0)
     .to(".coffee-caption", { y: 10, opacity: .45, ease: "none" }, 0);
+
+
+  // Section headings brighten word by word as they scroll into view.
+  document.querySelectorAll("[data-reveal]").forEach(heading => {
+    if (heading.querySelector("[id]")) return; // keep live counter name element intact
+    const words = heading.textContent.trim().split(/\s+/);
+    heading.innerHTML = words.map(w => `<span class="reveal-word">${w}</span>`).join(" ");
+    gsap.fromTo(heading.querySelectorAll(".reveal-word"),
+      { opacity: .22, y: 8 },
+      { opacity: 1, y: 0, duration: .5, stagger: .07, ease: "power2.out",
+        scrollTrigger: { trigger: heading, start: "top 86%" } });
+  });
 
   document.querySelectorAll(".section").forEach(section => {
     gsap.from(section.querySelectorAll(".section-head, .counter-card, .improve-card, .ai-panel"), {

@@ -27,7 +27,8 @@ Its AI Budget Meal Builder recommends suitable food combinations based on studen
 - All buttons, chips and tags use the same theme colours.
 - Animations are built with the **GSAP** library (with ScrollTrigger): an Italian café style coffee opening animation (cup, rising steam and coffee beans), a scroll-linked animation where the cup lifts and tilts while the steam stretches as you scroll, staggered menu cards, AI combo reveal and order-status progress. Clicking the animated coffee opens related orders (Coffee, Cold Coffee, Tea and a Pohe combo) with Add buttons; clicking a related item jumps to and highlights it in the menu. Animations respect `prefers-reduced-motion`, and the app still works if the GSAP CDN is unavailable.
 - **Minimal mobile view** — fresh pale-green environment, less content on screen, one large menu card per row, horizontally scrolling category chips, and large touch targets. Fully responsive for mobile and desktop.
-- Animation libraries and the app script load with `defer`, so the page content is not blocked while they download.
+- Animation libraries and the app script load with `defer` on both pages, font weights are kept to the minimum used, and presentation screenshots use lazy loading, so page content is not blocked while libraries download. Animations use only `transform` and `opacity`.
+- Premium scrollytelling details adapted from a reference site, kept light and professional: numbered monospace section labels (01 — Counter, 02 — Today's Menu, …), a large headline arriving line by line with one accent word, pill navigation, hairline-divided stats, a thin highlights marquee strip, arrow micro-interaction on the main button, and section headings that brighten word by word on scroll. The reference site's dark palette, preloader, custom cursor and heavy canvas background were deliberately not copied.
 
 ## How to Run (Mac / Windows / Linux)
 
