@@ -59,17 +59,81 @@
       </ul>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <div class="thali-card">
-        <span class="top-tag tag-bestseller">Bestseller</span>
-        <div class="thali-emoji">🍛</div>
-        <h3>फुल जेवण <span>Full Jevan</span></h3>
-        <p>Complete thali — the filling student favourite.</p>
-        <div class="thali-row"><strong>₹100</strong><span class="chip chip-mint">Lunch</span><span class="chip chip-amber">Filling</span></div>
+    <div class="hero-visual">
+      <!-- Italian café style opening animation: scroll moves the steam and cup,
+           clicking the coffee opens the related orders below. -->
+      <button class="coffee-stage" id="coffeeStage" type="button" aria-expanded="false" aria-controls="coffeeOrders"
+              aria-label="Show coffee and related orders">
+        <span class="top-tag tag-budget">Tap the coffee</span>
+        <span class="coffee-arch" aria-hidden="true"></span>
+        <svg class="coffee-svg" viewBox="0 0 320 240" role="img" aria-label="Animated cup of coffee with rising steam">
+          <g class="steam-group" fill="none" stroke="#8aa79d" stroke-width="5" stroke-linecap="round">
+            <path class="steam steam-1" d="M128 78 C116 62, 140 52, 128 34 C120 22, 132 14, 128 6" />
+            <path class="steam steam-2" d="M160 82 C148 64, 174 54, 160 34 C150 20, 166 12, 160 2" />
+            <path class="steam steam-3" d="M192 78 C180 62, 204 52, 192 34 C184 22, 196 14, 192 6" />
+          </g>
+          <g class="coffee-cup">
+            <ellipse cx="160" cy="202" rx="104" ry="16" fill="#dcebe5" />
+            <ellipse cx="160" cy="198" rx="88" ry="12" fill="#ffffff" stroke="#cbd8d2" />
+            <path d="M82 104 h156 l-14 66 a24 24 0 0 1 -24 19 h-80 a24 24 0 0 1 -24 -19 z" fill="#ffffff" stroke="#17604f" stroke-width="4" />
+            <path d="M238 116 h18 a26 26 0 0 1 0 52 h-24" fill="none" stroke="#17604f" stroke-width="7" stroke-linecap="round" />
+            <ellipse class="coffee-surface" cx="160" cy="104" rx="78" ry="14" fill="#6b4226" />
+            <path class="crema" d="M118 104 q20 -10 42 0 q22 10 42 0" fill="none" stroke="#d9b380" stroke-width="5" stroke-linecap="round" />
+            <text x="160" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="800" fill="#17604f">JevanMitra</text>
+            <text x="160" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#5c6d69">RSML CANTEEN</text>
+          </g>
+          <g class="coffee-beans" fill="#7a4a28">
+            <ellipse class="bean bean-1" cx="58" cy="196" rx="13" ry="9" transform="rotate(-28 58 196)" />
+            <ellipse class="bean bean-2" cx="262" cy="198" rx="13" ry="9" transform="rotate(24 262 198)" />
+            <ellipse class="bean bean-3" cx="238" cy="216" rx="11" ry="8" transform="rotate(-18 238 216)" />
+          </g>
+          <g stroke="#4e2e18" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M50 202 q8 -6 16 -12" /><path d="M254 192 q8 6 16 12" /><path d="M231 220 q7 -4 14 -8" />
+          </g>
+        </svg>
+        <span class="coffee-caption">
+          <strong>कॉफी · Coffee — ₹10</strong>
+          <small>Scroll and watch the steam · Tap the cup for related orders</small>
+        </span>
+      </button>
+
+      <div class="coffee-orders" id="coffeeOrders" hidden>
+        <div class="coffee-orders-head">
+          <strong>Related orders</strong>
+          <span id="coffeeCounterLabel">Cashless 1</span>
+        </div>
+        <div class="related-row">
+          <button class="related-item" type="button" data-related="coffee">
+            <span>कॉफी <small>Coffee · Budget Pick</small></span><strong>₹10</strong>
+          </button>
+          <button class="btn btn-primary btn-small" type="button" data-add="coffee">Add +</button>
+        </div>
+        <div class="related-row">
+          <button class="related-item" type="button" data-related="coldcoffee">
+            <span>कोल्डकॉफी <small>Cold Coffee · Refreshing</small></span><strong>₹30</strong>
+          </button>
+          <button class="btn btn-primary btn-small" type="button" data-add="coldcoffee">Add +</button>
+        </div>
+        <div class="related-row">
+          <button class="related-item" type="button" data-related="chai">
+            <span>चहा <small>Tea (Chai) · Bestseller</small></span><strong>₹10</strong>
+          </button>
+          <button class="btn btn-primary btn-small" type="button" data-add="chai">Add +</button>
+        </div>
+        <div class="related-row">
+          <button class="related-item" type="button" data-related="pohe">
+            <span>पोहे + कॉफी <small>Pohe with Coffee · AI combo idea</small></span><strong>₹35</strong>
+          </button>
+          <button class="btn btn-secondary btn-small" type="button" id="viewDrinksButton">All Drinks</button>
+        </div>
+        <p class="related-note">Tap an item name to see it in the menu, or Add to put it in your cart.</p>
       </div>
-      <div class="float-card float-1"><span class="top-tag tag-ai">AI Pick</span> पोहे + चहा = <strong>₹35</strong></div>
-      <div class="float-card float-2"><span class="top-tag tag-quick">Quick</span> Token <strong>JM-1042</strong> • Ready in ~5 min</div>
-      <div class="float-card float-3">Cashless 1 • <strong>Open</strong></div>
+
+      <div class="hero-shortcuts">
+        <a class="float-card" href="#ai-builder"><span class="top-tag tag-ai">AI Pick</span> पोहे + चहा = <strong>₹35</strong></a>
+        <a class="float-card" href="#orders"><span class="top-tag tag-quick">Quick</span> Token <strong>JM-1042</strong> · Ready in ~5 min</a>
+        <a class="float-card" href="#counters">Cashless 1 · <strong>Open</strong></a>
+      </div>
     </div>
   </section>
 

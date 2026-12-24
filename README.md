@@ -24,7 +24,7 @@ Its AI Budget Meal Builder recommends suitable food combinations based on studen
 
 - Light, professional theme: warm off-white background, deep institutional green primary colour and a muted ochre accent. Flat colours only — no neon gradients or glow effects, and no heavy dark colours.
 - All buttons, chips and tags use the same theme colours.
-- Animations are built with the **GSAP** library (with ScrollTrigger): hero entrance, floating cards, staggered menu cards, AI combo reveal and order-status progress. Animations respect `prefers-reduced-motion`, and the app still works if the GSAP CDN is unavailable.
+- Animations are built with the **GSAP** library (with ScrollTrigger): an Italian café style coffee opening animation (cup, rising steam and coffee beans), a scroll-linked animation where the cup lifts and tilts while the steam stretches as you scroll, staggered menu cards, AI combo reveal and order-status progress. Clicking the animated coffee opens related orders (Coffee, Cold Coffee, Tea and a Pohe combo) with Add buttons; clicking a related item jumps to and highlights it in the menu. Animations respect `prefers-reduced-motion`, and the app still works if the GSAP CDN is unavailable.
 - Fully responsive for mobile and desktop.
 
 ## How to Run (Mac / Windows / Linux)

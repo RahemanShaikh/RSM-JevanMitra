@@ -112,7 +112,7 @@ function renderMenu(animate = true) {
     : "";
   menuEmpty.hidden = items.length > 0;
   menuGrid.innerHTML = items.map(item => `
-    <article class="menu-card ${item.available ? "" : "is-soldout"}">
+    <article class="menu-card ${item.available ? "" : "is-soldout"}" data-item-id="${item.id}">
       <span class="top-tag ${item.tagClass}">${item.available ? item.tag : "Sold Out"}</span>
       <div class="item-emoji" aria-hidden="true">${item.emoji}</div>
       <h3>${item.mr} <span>(${item.en})</span></h3>
@@ -214,6 +214,8 @@ function selectCounter(name, announce = true) {
     card.querySelector(".counter-check").textContent = selected ? "✓ Selected" : "Tap to select";
   });
   $("menuCounterName").textContent = name;
+  const coffeeLabel = $("coffeeCounterLabel");
+  if (coffeeLabel) coffeeLabel.textContent = name;
   refresh();
   if (announce) toast(`Ordering from ${name}`);
 }
@@ -397,15 +399,92 @@ $("markingToggle").addEventListener("click", () => {
   $("markingToggle").setAttribute("aria-pressed", String(!off));
 });
 
+
+/* ---------------- Coffee opening animation ----------------
+   Clicking the animated coffee opens its related orders. Clicking a
+   related item name jumps to that item in the menu and highlights it. */
+function setCategory(category) {
+  activeCategory = category;
+  document.querySelectorAll("#categoryChips .filter-chip").forEach(c =>
+    c.classList.toggle("is-active", c.dataset.category === category));
+}
+function showRelatedItem(id) {
+  const item = byId[id];
+  if (!item) return;
+  setCategory(item.category);
+  searchInput.value = item.en;
+  renderMenu(false);
+  document.getElementById("menu").scrollIntoView({ behavior: "smooth", block: "start" });
+  window.setTimeout(() => {
+    const card = document.querySelector(`[data-item-id="${id}"]`);
+    if (!card) return;
+    card.classList.add("is-highlighted");
+    if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.fromTo(card, { scale: .98 }, { scale: 1, duration: .45, ease: "power2.out", clearProps: "transform" });
+    }
+    window.setTimeout(() => card.classList.remove("is-highlighted"), 2600);
+  }, 450);
+}
+const coffeeStage = $("coffeeStage");
+const coffeeOrders = $("coffeeOrders");
+if (coffeeStage && coffeeOrders) {
+  coffeeStage.addEventListener("click", () => {
+    const opening = coffeeOrders.hidden;
+    coffeeOrders.hidden = !opening;
+    coffeeStage.classList.toggle("is-open", opening);
+    coffeeStage.setAttribute("aria-expanded", String(opening));
+    if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.fromTo(".coffee-cup", { rotate: 0, y: 0 },
+        { rotate: opening ? -2.5 : 0, y: opening ? -6 : 0, duration: .55, ease: "power2.out", transformOrigin: "50% 85%" });
+      if (opening) {
+        gsap.fromTo("#coffeeOrders .related-row, #coffeeOrders .related-note",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: .42, stagger: .07, ease: "power2.out", clearProps: "transform" });
+      }
+    }
+    if (opening) window.setTimeout(() => coffeeOrders.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
+  });
+  coffeeOrders.addEventListener("click", event => {
+    const related = event.target.closest("[data-related]");
+    if (related) showRelatedItem(related.dataset.related);
+  });
+  $("viewDrinksButton").addEventListener("click", () => {
+    setCategory("Drinks");
+    searchInput.value = "";
+    renderMenu(false);
+    document.getElementById("menu").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
 /* ---------------- GSAP animations ---------------- */
 function initAnimations() {
   if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   gsap.registerPlugin(window.ScrollTrigger);
 
-  // Calm, professional motion: one gentle entrance, no looping or bouncing effects.
+  // Opening: Italian café style coffee entrance, then calm section reveals.
   gsap.from(".hero-copy > *", { y: 16, opacity: 0, duration: .55, stagger: .06, ease: "power2.out" });
-  gsap.from(".thali-card", { y: 18, opacity: 0, duration: .6, delay: .15, ease: "power2.out" });
-  gsap.from(".float-card", { y: 10, opacity: 0, duration: .45, stagger: .08, delay: .35, ease: "power2.out" });
+  const coffeeIntro = gsap.timeline({ defaults: { ease: "power2.out" } });
+  coffeeIntro
+    .from(".coffee-stage", { y: 26, opacity: 0, duration: .6 })
+    .from(".coffee-arch", { scaleY: .55, opacity: 0, duration: .7, transformOrigin: "50% 100%" }, "-=.35")
+    .from(".coffee-cup", { y: 42, opacity: 0, rotate: -3, duration: .75, transformOrigin: "50% 85%" }, "-=.45")
+    .from(".steam", { strokeDashoffset: 90, opacity: 0, duration: .8, stagger: .14 }, "-=.35")
+    .from(".bean", { y: 16, opacity: 0, scale: .6, duration: .45, stagger: .09, transformOrigin: "50% 50%" }, "-=.55")
+    .from(".coffee-caption", { y: 12, opacity: 0, duration: .45 }, "-=.3")
+    .from(".float-card", { y: 12, opacity: 0, duration: .45, stagger: .08 }, "-=.25");
+
+  // Scrolling animation: as the hero scrolls away, the cup lifts and tilts,
+  // the steam stretches upward and the beans drift at different speeds.
+  gsap.timeline({
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+  })
+    .to(".coffee-cup", { y: -26, rotate: 3, transformOrigin: "50% 85%", ease: "none" }, 0)
+    .to(".steam-group", { y: -34, opacity: .35, ease: "none" }, 0)
+    .to(".bean-1", { y: -18, x: -8, rotate: -24, ease: "none" }, 0)
+    .to(".bean-2", { y: -30, x: 10, rotate: 28, ease: "none" }, 0)
+    .to(".bean-3", { y: -12, x: 6, rotate: 18, ease: "none" }, 0)
+    .to(".coffee-arch", { y: 18, opacity: .55, ease: "none" }, 0)
+    .to(".coffee-caption", { y: 10, opacity: .45, ease: "none" }, 0);
 
   document.querySelectorAll(".section").forEach(section => {
     gsap.from(section.querySelectorAll(".section-head, .counter-card, .improve-card, .ai-panel"), {
