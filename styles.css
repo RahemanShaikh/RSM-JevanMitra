@@ -176,6 +176,29 @@ button { font-family: inherit; cursor: pointer; }
 .main-nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
 .main-nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
 .main-nav a:hover { color: var(--teal); }
+/* About link: neon border highlight matched to the green/ochre theme */
+.main-nav a.nav-about-highlight {
+  color: var(--teal-dark);
+  background: var(--surface-soft);
+  border: 2px solid #16c784;
+  border-radius: 999px;
+  padding: .34rem .85rem;
+  box-shadow: 0 0 0 2px rgba(22, 199, 132, .18), 0 0 14px rgba(22, 199, 132, .55), inset 0 0 8px rgba(22, 199, 132, .18);
+  animation: aboutNeonPulse 2.2s ease-in-out infinite;
+}
+.main-nav a.nav-about-highlight:hover {
+  color: var(--teal-dark);
+  border-color: #0fbf7a;
+  box-shadow: 0 0 0 3px rgba(22, 199, 132, .22), 0 0 20px rgba(22, 199, 132, .75), inset 0 0 10px rgba(22, 199, 132, .22);
+}
+@keyframes aboutNeonPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(22, 199, 132, .16), 0 0 10px rgba(22, 199, 132, .45), inset 0 0 7px rgba(22, 199, 132, .16); }
+  50% { box-shadow: 0 0 0 3px rgba(22, 199, 132, .24), 0 0 18px rgba(22, 199, 132, .72), inset 0 0 10px rgba(22, 199, 132, .22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-nav a.nav-about-highlight { animation: none; }
+}
+
 .header-actions { display: flex; gap: .6rem; align-items: center; }
 .theme-picker { position: relative; }
 .theme-btn { gap: .45rem; }
