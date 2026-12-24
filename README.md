@@ -47,6 +47,10 @@ git pull
 
 You can also simply open `index.html` in a browser, but running the small local server above is recommended.
 
+## Judge Presentation
+
+Open <http://localhost:8000/presentation.html> for the competition presentation page, in the same professional theme. It shows before screenshots captured from the live RSML canteen menu on 24 December 2026 (embedded in the page, so it works offline), the verified disadvantages and bugs of the existing website, a before-vs-after comparison, JevanMitra's advantages, the AI Budget Meal Builder explanation, and a 90-second live demo script. Use its **Print / Save PDF** button for a PDF backup.
+
 ## Tech Stack
 
 - HTML, CSS, JavaScript (no build step)
