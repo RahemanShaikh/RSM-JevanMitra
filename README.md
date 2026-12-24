@@ -13,9 +13,10 @@ Its AI Budget Meal Builder recommends suitable food combinations based on studen
 ## Key Features
 
 - **Counter-wise menu** — Cashless 1 / Cashless 2 selector; the selected counter is always shown, and each counter keeps its own cart, so orders cannot go to the wrong counter.
-- **Search, category filters and sorting** — find items by English or Marathi name (for example, "pohe" or "पोहे").
+- **Highlighted search and menu bar** — a clear “Find your food” panel with a large search box, category filters and sorting, so first-time users notice it immediately. Search works by English or Marathi name (for example, "pohe" or "पोहे").
+- **Big, simple menu cards** — only the top tag, Marathi + English name, price and Add/quantity controls. No crowded descriptions, category chips or preparation-time labels inside the card.
 - **Top tags on menu and order cards** — Bestseller, Popular, Budget Pick, Quick Bite, Filling, Refreshing, Sold Out, plus Preparing / Ready status tags on orders.
-- **Correct cart** — add, minus and remove controls, a total-quantity badge, and the cart is saved on the device so a page reload does not clear it.
+- **Correct cart with animated pop-up** — adding an item shows an animated pop-up card with the item, quantity, cart total and View Cart / Continue buttons, and the header badge pops. Add, minus and remove controls, a total-quantity badge, and the cart is saved on the device so a page reload does not clear it.
 - **AI Budget Meal Builder** — enter a budget (₹30–₹150) and a preference (Balanced / Light / Filling / With a drink). It evaluates combinations of available items and suggests the best combo within budget. Sold-out items are never suggested.
 - **Token and live order status** — demo checkout generates a token number and shows Order Placed → Preparing → Ready in My Orders.
 - **Improvement markings** — every changed or new area is marked with a ✦ IMPROVED / ✦ NEW label. Use the "Markings" button in the header to hide them for a clean demo.
@@ -25,7 +26,8 @@ Its AI Budget Meal Builder recommends suitable food combinations based on studen
 - Light, professional theme: warm off-white background, deep institutional green primary colour and a muted ochre accent. Flat colours only — no neon gradients or glow effects, and no heavy dark colours.
 - All buttons, chips and tags use the same theme colours.
 - Animations are built with the **GSAP** library (with ScrollTrigger): an Italian café style coffee opening animation (cup, rising steam and coffee beans), a scroll-linked animation where the cup lifts and tilts while the steam stretches as you scroll, staggered menu cards, AI combo reveal and order-status progress. Clicking the animated coffee opens related orders (Coffee, Cold Coffee, Tea and a Pohe combo) with Add buttons; clicking a related item jumps to and highlights it in the menu. Animations respect `prefers-reduced-motion`, and the app still works if the GSAP CDN is unavailable.
-- Fully responsive for mobile and desktop.
+- **Minimal mobile view** — fresh pale-green environment, less content on screen, one large menu card per row, horizontally scrolling category chips, and large touch targets. Fully responsive for mobile and desktop.
+- Animation libraries and the app script load with `defer`, so the page content is not blocked while they download.
 
 ## How to Run (Mac / Windows / Linux)
 

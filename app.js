@@ -116,11 +116,6 @@ function renderMenu(animate = true) {
       <span class="top-tag ${item.tagClass}">${item.available ? item.tag : "Sold Out"}</span>
       <div class="item-emoji" aria-hidden="true">${item.emoji}</div>
       <h3>${item.mr} <span>(${item.en})</span></h3>
-      <p class="item-desc">${item.desc}</p>
-      <div class="item-meta">
-        <span class="chip chip-mint">${item.category}</span>
-        <span class="chip chip-amber">${item.prep}</span>
-      </div>
       <div class="item-row">
         <span class="price">${money(item.price)}</span>
         ${qtyControlsHTML(item)}
@@ -171,13 +166,48 @@ function renderCart() {
 
 function refresh(animateMenu = false) { renderMenu(animateMenu); renderCart(); }
 
+
+/* Animated cart pop-up: one reusable card, updated on every add */
+const cartPopup = $("cartPopup");
+let cartPopupTimer;
+function hideCartPopup() {
+  clearTimeout(cartPopupTimer);
+  if (!cartPopup || cartPopup.hidden) return;
+  if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.to(cartPopup, { y: 24, opacity: 0, scale: .97, duration: .28, ease: "power2.in",
+      onComplete: () => { cartPopup.hidden = true; gsap.set(cartPopup, { clearProps: "all" }); } });
+  } else {
+    cartPopup.hidden = true;
+  }
+}
+function showCartPopup(item, qty) {
+  if (!cartPopup) return;
+  $("cartPopupTitle").textContent = `Added to cart · ${selectedCounter}`;
+  $("cartPopupText").textContent =
+    `${item.mr} (${item.en}) × ${qty} · Cart total ${money(cartTotal())} · ${cartCount()} item${cartCount() === 1 ? "" : "s"}`;
+  cartPopup.hidden = false;
+  clearTimeout(cartPopupTimer);
+  cartPopupTimer = setTimeout(hideCartPopup, 3800);
+  if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.fromTo(cartPopup, { y: 34, opacity: 0, scale: .95 },
+      { y: 0, opacity: 1, scale: 1, duration: .45, ease: "back.out(1.6)", overwrite: true });
+    gsap.fromTo(".cart-popup-check", { scale: .4, rotate: -18 },
+      { scale: 1, rotate: 0, duration: .5, delay: .08, ease: "back.out(2.2)" });
+    gsap.fromTo("#cartBadge", { scale: 1.55 }, { scale: 1, duration: .45, ease: "back.out(2.5)" });
+  }
+}
+if (cartPopup) {
+  $("cartPopupContinue").addEventListener("click", hideCartPopup);
+  $("cartPopupView").addEventListener("click", () => { hideCartPopup(); setCartOpen(true); });
+}
+
 function changeQty(id, delta) {
   const item = byId[id];
   if (!item.available && delta > 0) { toast(`${item.en} is sold out right now.`); return; }
   const next = (cart()[id] || 0) + delta;
   if (next <= 0) delete cart()[id]; else cart()[id] = next;
   saveCarts(); refresh();
-  if (delta > 0 && next === 1) toast(`Added ${item.en} • ${selectedCounter}`);
+  if (delta > 0) showCartPopup(item, next);
 }
 
 document.addEventListener("click", event => {
@@ -201,7 +231,7 @@ function setCartOpen(open) {
 $("cartButton").addEventListener("click", () => setCartOpen(true));
 $("closeCart").addEventListener("click", () => setCartOpen(false));
 cartOverlay.addEventListener("click", () => setCartOpen(false));
-document.addEventListener("keydown", e => { if (e.key === "Escape") setCartOpen(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { setCartOpen(false); hideCartPopup(); } });
 
 /* ---------------- Counter selector ---------------- */
 function selectCounter(name, announce = true) {

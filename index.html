@@ -170,14 +170,19 @@
     <div class="section-head">
       <div>
         <h2><span id="menuCounterName">Cashless 1</span> Menu</h2>
-        <p>Marathi + English names, clear prices, sold-out items marked.</p>
+        <p>Simple cards: name, price and Add. Nothing extra.</p>
       </div>
       <span class="marking" data-marking>✦ IMPROVED — search, filters &amp; top tags added</span>
     </div>
 
-    <div class="menu-tools">
+    <div class="menu-tools" aria-label="Search and filter the menu">
+      <div class="menu-tools-head">
+        <strong>Find your food</strong>
+        <span>Search by name, or choose a category</span>
+      </div>
       <label class="search-box">
-          <input id="searchInput" type="search" placeholder="Search pohe, dosa, chai, thali…" aria-label="Search menu items" />
+          <span class="search-label">Search menu</span>
+          <input id="searchInput" type="search" placeholder="Pohe, dosa, chai, thali…" aria-label="Search menu items" />
       </label>
       <div class="chip-row" id="categoryChips" role="tablist" aria-label="Menu categories">
         <button class="filter-chip is-active" type="button" data-category="All">All</button>
@@ -316,10 +321,22 @@
   </div>
 </aside>
 
+<div id="cartPopup" class="cart-popup" role="status" aria-live="polite" hidden>
+  <span class="cart-popup-check" aria-hidden="true">✓</span>
+  <div class="cart-popup-text">
+    <strong id="cartPopupTitle">Added to cart</strong>
+    <span id="cartPopupText"></span>
+  </div>
+  <div class="cart-popup-actions">
+    <button id="cartPopupView" class="btn btn-primary btn-small" type="button">View Cart</button>
+    <button id="cartPopupContinue" class="btn btn-secondary btn-small" type="button">Continue</button>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>
