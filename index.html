@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>JevanMitra — RSML Smart Canteen</title>
 <meta name="description" content="JevanMitra: skip the queue, order smart, eat within your budget. Smart canteen ordering for Rajarshi Shahu Mahavidyalaya, Latur." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
+<script>try{var t=localStorage.getItem("jevanmitra:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t);}catch(e){}</script>
 </head>
 <body>
 
@@ -24,6 +25,7 @@
 
   <nav class="main-nav" aria-label="Main navigation">
     <a href="#menu">Menu</a>
+    <a href="#favourites">Daily List</a>
     <a href="#ai-builder">AI Meal Builder</a>
     <a href="#orders">My Orders</a>
     <a href="#improvements">What's New</a>
@@ -31,6 +33,39 @@
   </nav>
 
   <div class="header-actions">
+    <div class="theme-picker">
+      <button id="themeButton" class="btn btn-ghost btn-small theme-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu" title="Change color theme">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span class="theme-btn-label">Theme</span>
+      </button>
+      <div id="themeMenu" class="theme-menu" role="menu" aria-label="Choose theme" hidden>
+        <button class="theme-option is-active" type="button" role="menuitemradio" aria-checked="true" data-theme-choice="mango">
+          <span class="theme-swatch" style="background:#ea7c3c"></span>
+          <span>Mango Light <small>Default</small></span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="sky">
+          <span class="theme-swatch" style="background:#2563eb"></span>
+          <span>Fresh Sky <small>Cool &amp; bright</small></span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="lavender">
+          <span class="theme-swatch" style="background:#6d4aff"></span>
+          <span>Lavender Café <small>Soft modern</small></span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="green">
+          <span class="theme-swatch" style="background:#17604f"></span>
+          <span>Classic Green <small>RSML original</small></span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="coffee">
+          <span class="theme-swatch" style="background:#b84a27"></span>
+          <span>Warm Coffee <small>Artisan café</small></span>
+          <span class="theme-check">✓</span>
+        </button>
+      </div>
+    </div>
     <button id="markingToggle" class="btn btn-ghost btn-small" type="button" aria-pressed="true" title="Show or hide the improvement markings">
       Markings: ON
     </button>
@@ -46,14 +81,10 @@
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">Rajarshi Shahu Mahavidyalaya, Latur</p>
-      <h1>
-        <span class="hero-line">Skip the queue.</span>
-        <span class="hero-line">Order <span class="text-accent">smart.</span></span>
-        <span class="hero-line">Eat within your budget.</span>
-      </h1>
+      <h1>Skip the queue.<br />Order smart.<br /><span class="text-accent">Eat within your budget.</span></h1>
       <p class="hero-sub">JevanMitra shows the live counter menu with clear prices, sold-out status and an AI Budget Meal Builder — so your break is spent eating, not standing in line.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-large btn-arrow" href="#menu">Order Now <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary btn-large" href="#menu">Order Now</a>
         <a class="btn btn-secondary btn-large" href="#ai-builder">Try AI Meal Builder</a>
       </div>
       <ul class="hero-stats" aria-label="Canteen highlights">
@@ -71,20 +102,20 @@
         <span class="top-tag tag-budget">Tap the coffee</span>
         <span class="coffee-arch" aria-hidden="true"></span>
         <svg class="coffee-svg" viewBox="0 0 320 240" role="img" aria-label="Animated cup of coffee with rising steam">
-          <g class="steam-group" fill="none" stroke="#8aa79d" stroke-width="5" stroke-linecap="round">
+          <g class="steam-group" fill="none" stroke="var(--coffee-steam)" stroke-width="5" stroke-linecap="round">
             <path class="steam steam-1" d="M128 78 C116 62, 140 52, 128 34 C120 22, 132 14, 128 6" />
             <path class="steam steam-2" d="M160 82 C148 64, 174 54, 160 34 C150 20, 166 12, 160 2" />
             <path class="steam steam-3" d="M192 78 C180 62, 204 52, 192 34 C184 22, 196 14, 192 6" />
           </g>
           <g class="coffee-cup">
-            <ellipse cx="160" cy="202" rx="104" ry="16" fill="#dcebe5" />
-            <ellipse cx="160" cy="198" rx="88" ry="12" fill="#ffffff" stroke="#cbd8d2" />
-            <path d="M82 104 h156 l-14 66 a24 24 0 0 1 -24 19 h-80 a24 24 0 0 1 -24 -19 z" fill="#ffffff" stroke="#17604f" stroke-width="4" />
-            <path d="M238 116 h18 a26 26 0 0 1 0 52 h-24" fill="none" stroke="#17604f" stroke-width="7" stroke-linecap="round" />
-            <ellipse class="coffee-surface" cx="160" cy="104" rx="78" ry="14" fill="#6b4226" />
-            <path class="crema" d="M118 104 q20 -10 42 0 q22 10 42 0" fill="none" stroke="#d9b380" stroke-width="5" stroke-linecap="round" />
-            <text x="160" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="800" fill="#17604f">JevanMitra</text>
-            <text x="160" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#5c6d69">RSML CANTEEN</text>
+            <ellipse cx="160" cy="202" rx="104" ry="16" fill="var(--teal-soft)" />
+            <ellipse cx="160" cy="198" rx="88" ry="12" fill="#ffffff" stroke="var(--line)" />
+            <path d="M82 104 h156 l-14 66 a24 24 0 0 1 -24 19 h-80 a24 24 0 0 1 -24 -19 z" fill="#ffffff" stroke="var(--teal)" stroke-width="4" />
+            <path d="M238 116 h18 a26 26 0 0 1 0 52 h-24" fill="none" stroke="var(--teal)" stroke-width="7" stroke-linecap="round" />
+            <ellipse class="coffee-surface" cx="160" cy="104" rx="78" ry="14" fill="#a46941" />
+            <path class="crema" d="M118 104 q20 -10 42 0 q22 10 42 0" fill="none" stroke="#f0d3a8" stroke-width="5" stroke-linecap="round" />
+            <text x="160" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="800" fill="var(--teal)">JevanMitra</text>
+            <text x="160" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--muted)">RSML CANTEEN</text>
           </g>
           <g class="coffee-beans" fill="#7a4a28">
             <ellipse class="bean bean-1" cx="58" cy="196" rx="13" ry="9" transform="rotate(-28 58 196)" />
@@ -120,7 +151,7 @@
         </div>
         <div class="related-row">
           <button class="related-item" type="button" data-related="chai">
-            <span>चहा <small>Tea (Chai) · Bestseller</small></span><strong>₹10</strong>
+            <span>चहा <small>Tea (Chai)</small></span><strong>₹10</strong>
           </button>
           <button class="btn btn-primary btn-small" type="button" data-add="chai">Add +</button>
         </div>
@@ -141,21 +172,11 @@
     </div>
   </section>
 
-
-  <!-- Thin claims strip, inspired by premium scrollytelling sites -->
-  <div class="marquee" aria-label="JevanMitra highlights">
-    <div class="marquee-track">
-      <span>Fresh daily</span><i>•</i><span>Skip the queue</span><i>•</i><span>Budget meals</span><i>•</i><span>Cashless counters</span><i>•</i><span>Marathi + English menu</span><i>•</i>
-      <span aria-hidden="true">Fresh daily</span><i aria-hidden="true">•</i><span aria-hidden="true">Skip the queue</span><i aria-hidden="true">•</i><span aria-hidden="true">Budget meals</span><i aria-hidden="true">•</i><span aria-hidden="true">Cashless counters</span><i aria-hidden="true">•</i><span aria-hidden="true">Marathi + English menu</span><i aria-hidden="true">•</i>
-    </div>
-  </div>
-
   <!-- ============ COUNTER SELECTOR (IMPROVED AREA) ============ -->
   <section class="section" id="counters">
     <div class="section-head">
       <div>
-        <p class="section-label">01 — Counter</p>
-        <h2 data-reveal>Choose your counter</h2>
+        <h2>Choose your counter</h2>
         <p>Your order always goes to the counter you select here — no wrong-counter orders.</p>
       </div>
       <span class="marking" data-marking>✦ IMPROVED — counter name was missing before</span>
@@ -183,8 +204,7 @@
   <section class="section" id="menu">
     <div class="section-head">
       <div>
-        <p class="section-label">02 — Today's Menu</p>
-        <h2 data-reveal><span id="menuCounterName">Cashless 1</span> Menu</h2>
+        <h2><span id="menuCounterName">Cashless 1</span> Menu</h2>
         <p>Simple cards: name, price and Add. Nothing extra.</p>
       </div>
       <span class="marking" data-marking>✦ IMPROVED — search, filters &amp; top tags added</span>
@@ -205,6 +225,7 @@
         <button class="filter-chip" type="button" data-category="Drinks">Drinks</button>
         <button class="filter-chip" type="button" data-category="Lunch">Lunch</button>
         <button class="filter-chip" type="button" data-category="Snacks">Snacks</button>
+        <button class="filter-chip filter-chip-fav" type="button" data-category="Favourites">♥ Daily List <span id="favChipCount" class="chip-count" hidden>0</span></button>
       </div>
       <label class="sort-box">
         <span>Sort</span>
@@ -227,12 +248,45 @@
     </div>
   </section>
 
+  <!-- ============ DAILY LIST & FAVOURITES (NEW AREA) ============ -->
+  <section class="section" id="favourites">
+    <div class="section-head">
+      <div>
+        <h2>Daily Eating List &amp; Favourites</h2>
+        <p>Save the chai, breakfast or lunch you eat every day and reorder your usuals in one tap.</p>
+      </div>
+      <span class="marking marking-new" data-marking>✦ NEW — saved daily list</span>
+    </div>
+
+    <div class="fav-bar" id="favBar" hidden>
+      <div class="fav-summary">
+        <strong id="favCountLabel">0 saved items</strong>
+        <span id="favTotalLabel">₹0 total</span>
+      </div>
+      <div class="fav-bar-actions">
+        <button id="addAllFavsButton" class="btn btn-primary btn-small" type="button">Add All to Cart</button>
+        <button id="clearFavsButton" class="btn btn-ghost btn-small" type="button">Clear List</button>
+      </div>
+    </div>
+
+    <div id="favGrid" class="fav-grid"></div>
+
+    <div id="favEmpty" class="empty-state fav-empty">
+      <div class="empty-emoji">Daily List</div>
+      <h3>No saved daily items yet</h3>
+      <p>Tap the ♥ icon on any menu card to add food you eat regularly — saved right on your device.</p>
+      <div class="fav-empty-actions">
+        <button class="btn btn-primary btn-small" type="button" id="saveUsualStarter">Save Usual (Pohe + Chai)</button>
+        <a class="btn btn-secondary btn-small" href="#menu">Browse Menu</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ AI BUDGET MEAL BUILDER (NEW AREA) ============ -->
   <section class="section ai-section" id="ai-builder">
     <div class="section-head">
       <div>
-        <p class="section-label">03 — AI Feature</p>
-        <h2 data-reveal>AI Budget Meal Builder</h2>
+        <h2>AI Budget Meal Builder</h2>
         <p>Tell us your budget and mood. We build the best combo from items available right now — sold-out items are never suggested.</p>
       </div>
       <span class="marking marking-new" data-marking>✦ NEW — AI feature</span>
@@ -252,10 +306,14 @@
           <button class="filter-chip" type="button" data-preference="light">Light</button>
           <button class="filter-chip" type="button" data-preference="filling">Filling</button>
           <button class="filter-chip" type="button" data-preference="drink">With a drink</button>
+          <button class="filter-chip" type="button" data-preference="south">South Indian</button>
+          <button class="filter-chip" type="button" data-preference="snack">Quick Snack</button>
+          <button class="filter-chip" type="button" data-preference="lunch">Desi Lunch</button>
+          <button class="filter-chip" type="button" data-preference="cool">Cool &amp; Refresh</button>
         </div>
 
-        <button id="buildMealButton" class="btn btn-primary btn-large btn-block" type="button">Build My Meal</button>
-        <p class="ai-note">Smart optimisation over the live menu: budget, availability, category balance and your preference.</p>
+        <button id="buildMealButton" class="btn btn-primary btn-large btn-block" type="button">Suggest 4 Meal Ideas</button>
+        <p class="ai-note">Smart variety over the live menu: picks distinct combos with different mains and drinks, excluding sold-out items.</p>
       </div>
 
       <div class="ai-result" id="aiResult" aria-live="polite">
@@ -272,8 +330,7 @@
   <section class="section" id="orders">
     <div class="section-head">
       <div>
-        <p class="section-label">04 — Your Orders</p>
-        <h2 data-reveal>My Orders</h2>
+        <h2>My Orders</h2>
         <p>Token number and live status for every order — no guessing at the counter.</p>
       </div>
       <span class="marking marking-new" data-marking>✦ NEW — token &amp; order status</span>
@@ -291,8 +348,7 @@
   <section class="section" id="improvements">
     <div class="section-head">
       <div>
-        <p class="section-label">05 — Improvements</p>
-        <h2 data-reveal>What's improved in JevanMitra</h2>
+        <h2>What's improved in JevanMitra</h2>
         <p>Every changed area is marked with a ✦ label in the app. Use the “Markings” button in the header to hide them for a clean demo.</p>
       </div>
       <span class="marking" data-marking>✦ MARKINGS GUIDE</span>
@@ -302,7 +358,7 @@
       <article class="improve-card"><span class="top-tag tag-improved">Improved</span><h3>Counter name shown</h3><p><s>Menu never said which counter</s> → “Cashless 1 • Open” is always visible, and orders stay tied to the selected counter.</p></article>
       <article class="improve-card"><span class="top-tag tag-improved">Improved</span><h3>Cart you can correct</h3><p><s>No minus button, cart lost on reload</s> → +/− controls, remove, correct total quantity badge, cart saved on the device.</p></article>
       <article class="improve-card"><span class="top-tag tag-improved">Improved</span><h3>Search &amp; filters</h3><p><s>Only scrolling</s> → search in English or Marathi, category chips and price sorting.</p></article>
-      <article class="improve-card"><span class="top-tag tag-new">New</span><h3>Top tags on menu</h3><p>Bestseller, Budget Pick, Quick, Filling and Sold Out tags sit on top of every menu and order card.</p></article>
+      <article class="improve-card"><span class="top-tag tag-new">New</span><h3>Top tags on menu</h3><p>Budget Pick, Quick, Filling and Sold Out tags sit on top of menu and order cards.</p></article>
       <article class="improve-card"><span class="top-tag tag-ai">AI</span><h3>Budget Meal Builder</h3><p>Best combo within your budget from available items only — sold-out लस्सी is automatically excluded.</p></article>
       <article class="improve-card"><span class="top-tag tag-new">New</span><h3>Token &amp; live status</h3><p>Order placed → token number → Preparing → Ready, visible in My Orders.</p></article>
     </div>
@@ -339,15 +395,46 @@
   </div>
 </aside>
 
-<div id="cartPopup" class="cart-popup" role="status" aria-live="polite" hidden>
-  <span class="cart-popup-check" aria-hidden="true">✓</span>
-  <div class="cart-popup-text">
-    <strong id="cartPopupTitle">Added to cart</strong>
-    <span id="cartPopupText"></span>
+<div id="cartPopup" class="cart-popup" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <span class="cart-popup-shimmer" aria-hidden="true"></span>
+  <button id="cartPopupFav" class="cart-popup-fav" type="button" aria-label="Save to daily list" aria-pressed="false" title="Save to daily list">♡</button>
+  <button id="cartPopupClose" class="cart-popup-close" type="button" aria-label="Dismiss notification">×</button>
+
+  <div class="cart-popup-main">
+    <div class="cart-popup-stage" id="cartPopupStage" aria-hidden="true">
+      <svg class="cart-popup-orbit" viewBox="0 0 100 100" focusable="false">
+        <circle class="orbit-ring orbit-ring-outer" cx="50" cy="50" r="46" />
+        <circle class="orbit-ring orbit-ring-inner" cx="50" cy="50" r="38" />
+        <circle class="orbit-dot" cx="50" cy="4" r="2.6" />
+      </svg>
+      <div class="cart-popup-art" id="cartPopupArt"></div>
+    </div>
+
+    <div class="cart-popup-body">
+      <div class="cart-popup-meta">
+        <span class="cart-popup-status-dot" aria-hidden="true"></span>
+        <span class="cart-popup-mask">
+          <span id="cartPopupKicker" class="cart-popup-kicker">Added · Cashless 1</span>
+        </span>
+      </div>
+      <div class="cart-popup-mask">
+        <strong id="cartPopupTitle" class="cart-popup-title">चहा · Tea (Chai)</strong>
+      </div>
+      <div class="cart-popup-mask">
+        <span id="cartPopupText" class="cart-popup-text"></span>
+      </div>
+      <div class="cart-popup-footer">
+        <div class="cart-popup-price-pill">
+          <strong id="cartPopupPrice">₹10</strong>
+          <small id="cartPopupSub">Cart ₹10</small>
+        </div>
+        <div class="cart-popup-actions" id="cartPopupActions"></div>
+      </div>
+    </div>
   </div>
-  <div class="cart-popup-actions">
-    <button id="cartPopupView" class="btn btn-primary btn-small" type="button">View Cart</button>
-    <button id="cartPopupContinue" class="btn btn-secondary btn-small" type="button">Continue</button>
+
+  <div class="cart-popup-progress" aria-hidden="true">
+    <i id="cartPopupProgress"></i>
   </div>
 </div>
 
