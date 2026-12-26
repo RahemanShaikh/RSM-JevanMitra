@@ -1,16 +1,8 @@
-/* JevanMitra — RSML Smart Canteen (competition demo)
-   Menu items, categories and prices are referenced from the live
-   https://canteen.rsml.org.in/ menu checked on 24 Dec 2026.
-   Top tags, descriptions and prep times are demo merchandising data —
-   edit them freely in MENU below. */
-
 "use strict";
 
-/* ---------------- Menu data ----------------
-   tag: shown on TOP of each menu card.
-   filling/light/drink scores (0-3) power the AI Budget Meal Builder. */
+
 const MENU = [
-  // Breakfast
+
   { id: "idli",       mr: "इडली",            en: "Idli",            price: 35, category: "Breakfast", emoji: "🍥", tag: "Popular",    tagClass: "tag-popular",    desc: "Soft steamed idli with chutney — light and quick.", prep: "~5 min",  available: true,  light: 3, filling: 1, drink: 0, popularity: 8 },
   { id: "uttappa",    mr: "उत्तप्पा",         en: "Uttappa",         price: 45, category: "Breakfast", emoji: "🥞", tag: "Filling",      tagClass: "tag-filling",    desc: "Thick, fluffy uttappa that keeps you full.",        prep: "~8 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 6 },
   { id: "kat-dosa",   mr: "कट डोसा",          en: "Kat Dosa",        price: 50, category: "Breakfast", emoji: "🌯", tag: "",           tagClass: "",               desc: "Crispy dosa with spicy kat — student favourite.",   prep: "~8 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 10 },
@@ -19,7 +11,7 @@ const MENU = [
   { id: "pohe",       mr: "पोहे",             en: "Pohe",            price: 25, category: "Breakfast", emoji: "🍚", tag: "Budget Pick", tagClass: "tag-budget",   desc: "Maharashtrian pohe — tasty and pocket-friendly.",   prep: "~4 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 9 },
   { id: "rice",       mr: "राईस",             en: "Rice",            price: 30, category: "Breakfast", emoji: "🍚", tag: "Budget Pick", tagClass: "tag-budget",   desc: "Simple, filling rice plate.",                       prep: "~5 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 4 },
 
-  // Drinks
+
   { id: "coffee",     mr: "कॉफी",             en: "Coffee",          price: 10, category: "Drinks",    emoji: "☕", tag: "Budget Pick", tagClass: "tag-budget",   desc: "Hot coffee to wake up before the next lecture.",    prep: "~2 min",  available: true,  light: 2, filling: 0, drink: 3, popularity: 8 },
   { id: "coldcoffee", mr: "कोल्डकॉफी",        en: "Cold Coffee",     price: 30, category: "Drinks",    emoji: "🧋", tag: "Refreshing", tagClass: "tag-refreshing", desc: "Chilled cold coffee — break-time treat.",           prep: "~4 min",  available: true,  light: 1, filling: 1, drink: 3, popularity: 7 },
   { id: "chai",       mr: "चहा",              en: "Tea (Chai)",      price: 10, category: "Drinks",    emoji: "🍵", tag: "",           tagClass: "",               desc: "Kadak chai — the canteen classic.",                 prep: "~2 min",  available: true,  light: 2, filling: 0, drink: 3, popularity: 10 },
@@ -27,7 +19,7 @@ const MENU = [
   { id: "water-500",  mr: "पाणी बॉटल ५०० ml",  en: "Water Bottle 500 ml",  price: 10, category: "Drinks", emoji: "💧", tag: "Essential", tagClass: "tag-quick",      desc: "500 ml drinking water bottle.",                     prep: "Instant", available: true,  light: 1, filling: 0, drink: 1, popularity: 3 },
   { id: "lassi",      mr: "लस्सी",            en: "Lassi",           price: 27, category: "Drinks",    emoji: "🥛", tag: "Sold Out",     tagClass: "tag-soldout",    desc: "Sweet lassi — back when stock arrives.",            prep: "~3 min",  available: false, light: 1, filling: 1, drink: 3, popularity: 6 },
 
-  // Lunch
+
   { id: "chapati",    mr: "चपाती - १ नाग",    en: "Chapati (1 pc)",  price: 15, category: "Lunch",     emoji: "🫓", tag: "Budget Pick", tagClass: "tag-budget",   desc: "One soft chapati — pair it with bhaji.",            prep: "~3 min",  available: true,  light: 1, filling: 1, drink: 0, popularity: 5 },
   { id: "polibhaji",  mr: "पोळीभाजी",         en: "Poli Bhaji",      price: 50, category: "Lunch",     emoji: "🍛", tag: "Popular",    tagClass: "tag-popular",    desc: "Chapati with sabzi — proper home-style lunch.",     prep: "~7 min",  available: true,  light: 1, filling: 3, drink: 0, popularity: 8 },
   { id: "full-jevan", mr: "फुल जेवण",         en: "Full Jevan",      price: 100, category: "Lunch",    emoji: "🍱", tag: "",           tagClass: "",               desc: "Complete thali — maximum filling, full value.",     prep: "~10 min", available: true,  light: 0, filling: 3, drink: 0, popularity: 10 },
@@ -35,7 +27,7 @@ const MENU = [
   { id: "bhatvaran",  mr: "भातवरण",           en: "Bhat Varan",      price: 40, category: "Lunch",     emoji: "🍚", tag: "Light",      tagClass: "tag-quick",      desc: "Rice with varan — light, comforting lunch.",        prep: "~6 min",  available: true,  light: 2, filling: 2, drink: 0, popularity: 6 },
   { id: "half-jevan", mr: "हाफ जेवण",         en: "Half Jevan",      price: 70, category: "Lunch",     emoji: "🍽️", tag: "Filling",      tagClass: "tag-filling",    desc: "Half thali — filling without overspending.",        prep: "~8 min",  available: true,  light: 0, filling: 3, drink: 0, popularity: 7 },
 
-  // Snacks
+
   { id: "kachori",    mr: "कचोरी २ नग",       en: "Kachori (2 pc)",  price: 30, category: "Snacks",    emoji: "🥟", tag: "Quick Bite", tagClass: "tag-quick",      desc: "Crisp, spiced kachori — two pieces.",               prep: "~3 min",  available: true,  light: 1, filling: 2, drink: 0, popularity: 7 },
   { id: "bhel",       mr: "भेळ",              en: "Bhel",            price: 35, category: "Snacks",    emoji: "🥗", tag: "Quick Bite", tagClass: "tag-quick",      desc: "Tangy, crunchy bhel for a fast break snack.",       prep: "~4 min",  available: true,  light: 2, filling: 1, drink: 0, popularity: 7 }
 ];
@@ -43,7 +35,7 @@ const MENU = [
 const byId = Object.fromEntries(MENU.map(item => [item.id, item]));
 const money = n => "₹" + n;
 
-/* ---------------- State (saved on device) ---------------- */
+
 const store = {
   get(key, fallback) {
     try { const v = localStorage.getItem("jevanmitra:" + key); return v ? JSON.parse(v) : fallback; }
@@ -53,7 +45,7 @@ const store = {
 };
 
 let selectedCounter = store.get("counter", "Cashless 1");
-let carts = store.get("carts", { "Cashless 1": {}, "Cashless 2": {} }); // separate cart per counter
+let carts = store.get("carts", { "Cashless 1": {}, "Cashless 2": {} });
 let orders = store.get("orders", []);
 let favorites = store.get("favorites", []);
 if (!Array.isArray(favorites)) favorites = [];
@@ -68,7 +60,7 @@ const cart = () => carts[selectedCounter] || (carts[selectedCounter] = {});
 const cartCount = () => Object.values(cart()).reduce((sum, qty) => sum + qty, 0);
 const cartTotal = () => Object.entries(cart()).reduce((sum, [id, qty]) => sum + byId[id].price * qty, 0);
 
-/* ---------------- Elements ---------------- */
+
 const $ = id => document.getElementById(id);
 const menuGrid = $("menuGrid"), menuEmpty = $("menuEmpty"), menuResultInfo = $("menuResultInfo");
 const searchInput = $("searchInput"), sortSelect = $("sortSelect");
@@ -84,7 +76,7 @@ function toast(message) {
   toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
 }
 
-/* ---------------- Menu rendering ---------------- */
+
 function visibleItems() {
   const query = searchInput.value.trim().toLowerCase();
   let items = MENU.filter(item =>
@@ -136,14 +128,14 @@ function renderMenu(animate = true) {
   }
 }
 
-/* ---------------- Cart ---------------- */
+
 function saveCarts() { store.set("carts", carts); }
 
 function renderCart() {
   const entries = Object.entries(cart());
   const count = cartCount();
   cartBadge.hidden = count === 0;
-  cartBadge.textContent = count; // total quantity (fixed from old distinct-item badge)
+  cartBadge.textContent = count;
   $("cartCounterLabel").textContent = selectedCounter + " • Open";
 
   $("cartEmpty").hidden = entries.length > 0;
@@ -236,8 +228,6 @@ function toggleFavorite(id, triggerEl) {
 function refresh(animateMenu = false) { renderMenu(animateMenu); renderCart(); renderFavorites(); }
 
 
-/* Animated cart pop-up: Avelion-inspired top-right glass card with
-   per-item bespoke SVG artwork and precision GSAP choreography */
 const cartPopup = $("cartPopup");
 const cartPopupStage = $("cartPopupStage");
 const cartPopupArt = $("cartPopupArt");
@@ -264,7 +254,7 @@ function syncPopupFavButton(id) {
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobileViewport = () => window.matchMedia("(max-width: 640px)").matches;
 
-/* Keep --header-h synced so the top-right card always clears the sticky header */
+
 function syncHeaderHeight() {
   const header = document.querySelector(".site-header");
   if (!header) return;
@@ -277,7 +267,7 @@ if (window.ResizeObserver) {
 }
 window.addEventListener("resize", syncHeaderHeight, { passive: true });
 
-/* Per-item theme tokens + custom SVG art */
+
 const ITEM_THEMES = {
   chai:         { accent: "#9a5b13", soft: "#f8ecd7", ring: "rgba(154,91,19,.26)",  anim: "chai",       svg: () => `<svg viewBox="0 0 96 96" aria-hidden="true">
     <g class="art-steam" fill="none" stroke="#a86f2d" stroke-width="2.6" stroke-linecap="round">
@@ -587,7 +577,7 @@ function getItemTheme(id) {
   return ITEM_THEMES[id] || ITEM_THEMES.combo;
 }
 
-/* Bespoke GSAP artwork choreography per food/drink family */
+
 let popupState = {
   itemId: null,
   mode: "preview",
@@ -615,7 +605,7 @@ function animateItemArtwork(animType) {
   const scope = cartPopupArt;
   const q = sel => scope.querySelectorAll(sel);
 
-  // Subtle Swiss-precision orbital ring motion around the stage
+
   const orbitOuter = cartPopupStage.querySelector(".orbit-ring-outer");
   const orbitDot = cartPopupStage.querySelector(".orbit-dot");
   if (orbitOuter) {
@@ -707,7 +697,7 @@ function animateItemArtwork(animType) {
     return;
   }
 
-  // Pohe / Idli / Uttappa / Rice / Poli Bhaji / Combo smooth reveal
+
   tl.fromTo(q(".art-body"), { y: 12, scale: .9, opacity: 0, transformOrigin: "50% 60%" },
     { y: 0, scale: 1, opacity: 1, duration: .52, ease: "expo.out" })
     .fromTo(q(".art-puff, .art-katori, .art-garnish, .art-spark"), { scale: .4, opacity: 0, transformOrigin: "50% 50%" },
@@ -790,7 +780,7 @@ function renderPopupActions(item, mode) {
 
 function showCartPopup(item, opts = {}) {
   if (!cartPopup || !item) return;
-  const mode = opts.mode || "added"; // "added" | "preview" | "order" | "combo"
+  const mode = opts.mode || "added";
   const theme = getItemTheme(mode === "combo" ? (opts.primaryId || "combo") : item.id);
   const wasHidden = cartPopup.hidden;
   const mobile = isMobileViewport();
@@ -804,13 +794,13 @@ function showCartPopup(item, opts = {}) {
   clearPopupTimelines();
   syncHeaderHeight();
 
-  // Apply item-specific luxury accent variables
+
   cartPopup.style.setProperty("--popup-accent", theme.accent);
   cartPopup.style.setProperty("--popup-accent-soft", theme.soft);
   cartPopup.style.setProperty("--popup-ring", theme.ring);
   cartPopup.classList.toggle("is-soldout", !item.available && mode !== "combo" && mode !== "order");
 
-  // Populate custom SVG artwork
+
   cartPopupArt.innerHTML = theme.svg();
 
   const qty = cart()[item.id] || 0;
@@ -850,7 +840,7 @@ function showCartPopup(item, opts = {}) {
   cartPopup.hidden = false;
 
   if (window.gsap && !prefersReducedMotion()) {
-    // Avelion-style card arrival: crisp settle from top-right (or slide-down on mobile)
+
     if (wasHidden) {
       gsap.fromTo(cartPopup,
         { x: mobile ? 0 : 46, y: mobile ? -28 : -14, scale: .94, opacity: 0 },
@@ -861,12 +851,12 @@ function showCartPopup(item, opts = {}) {
         { scale: 1, x: 0, y: 0, duration: .36, ease: "expo.out" });
     }
 
-    // Precision glass shimmer sweep once across the card
+
     gsap.fromTo(".cart-popup-shimmer",
       { xPercent: -115, opacity: .9 },
       { xPercent: 125, opacity: 0, duration: .85, ease: "power2.out", delay: .08 });
 
-    // Masked editorial text slide-up reveal
+
     gsap.fromTo([cartPopupKicker, cartPopupTitle, cartPopupText],
       { yPercent: 112, opacity: 0 },
       { yPercent: 0, opacity: 1, duration: .46, stagger: .055, ease: "power3.out", delay: .04 });
@@ -875,7 +865,7 @@ function showCartPopup(item, opts = {}) {
       { scale: .9, opacity: 0 },
       { scale: 1, opacity: 1, duration: .38, ease: "power3.out", delay: .1 });
 
-    // Subtle header cart badge pulse when adding items
+
     if (mode === "added" || mode === "combo") {
       gsap.fromTo("#cartBadge", { scale: 1.55 }, { scale: 1, duration: .48, ease: "back.out(2.4)" });
     }
@@ -902,7 +892,7 @@ if (cartPopup) {
     }
   });
 
-  // Pause auto-dismiss while hovering/focusing so users can inspect or adjust qty
+
   cartPopup.addEventListener("mouseenter", () => {
     popupState.paused = true;
     if (popupState.progressTween) popupState.progressTween.pause();
@@ -912,7 +902,7 @@ if (cartPopup) {
     if (popupState.progressTween) popupState.progressTween.resume();
   });
 
-  // Mobile touch swipe-to-dismiss (swipe up or right)
+
   let touchStartX = 0, touchStartY = 0, swiping = false;
   cartPopup.addEventListener("touchstart", e => {
     if (e.target.closest("button")) return;
@@ -963,7 +953,7 @@ function changeQty(id, delta) {
   if (delta > 0) {
     showCartPopup(item, { mode: "added" });
   } else if (!cartPopup.hidden && popupState.itemId === id) {
-    // Keep top-right popup synced when decrementing inside it
+
     if (next > 0) {
       cartPopupText.textContent = [`× ${next} in cart`, item.prep, item.tag].filter(Boolean).join(" · ");
       cartPopupPrice.textContent = money(item.price * next);
@@ -986,7 +976,7 @@ document.addEventListener("click", event => {
   if (dec) { changeQty(dec.dataset.dec, -1); return; }
   if (remove) { delete cart()[remove.dataset.remove]; saveCarts(); refresh(); return; }
 
-  // Clicking a saved daily/favourite card previews its bespoke top-right animation
+
   const favCard = event.target.closest(".fav-card[data-fav-card]");
   if (favCard && !event.target.closest("button")) {
     const item = byId[favCard.dataset.favCard];
@@ -994,7 +984,7 @@ document.addEventListener("click", event => {
     return;
   }
 
-  // Clicking any menu card (outside its buttons) previews its bespoke top-right animation
+
   const card = event.target.closest(".menu-card[data-item-id]");
   if (card && !event.target.closest("button")) {
     const item = byId[card.dataset.itemId];
@@ -1002,7 +992,7 @@ document.addEventListener("click", event => {
     return;
   }
 
-  // Clicking an order item pill in My Orders shows its item animation + live token status
+
   const orderPill = event.target.closest("[data-order-item]");
   if (orderPill) {
     const item = byId[orderPill.dataset.orderItem];
@@ -1020,7 +1010,7 @@ document.addEventListener("click", event => {
     return;
   }
 
-  // Clicking an AI combo item previews its custom top-right animation
+
   const comboRow = event.target.closest("[data-combo-item]");
   if (comboRow) {
     const item = byId[comboRow.dataset.comboItem];
@@ -1028,7 +1018,7 @@ document.addEventListener("click", event => {
   }
 });
 
-/* Cart drawer open/close */
+
 function setCartOpen(open) {
   cartDrawer.classList.toggle("is-open", open);
   cartDrawer.setAttribute("aria-hidden", String(!open));
@@ -1052,7 +1042,7 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* ---------------- Counter selector ---------------- */
+
 function selectCounter(name, announce = true) {
   selectedCounter = name;
   store.set("counter", name);
@@ -1071,7 +1061,7 @@ function selectCounter(name, announce = true) {
 document.querySelectorAll(".counter-card").forEach(card =>
   card.addEventListener("click", () => selectCounter(card.dataset.counter)));
 
-/* ---------------- Search / filters / sort ---------------- */
+
 searchInput.addEventListener("input", () => renderMenu());
 sortSelect.addEventListener("change", () => renderMenu());
 $("categoryChips").addEventListener("click", event => {
@@ -1087,7 +1077,7 @@ $("clearFilters").addEventListener("click", () => {
   renderMenu();
 });
 
-/* ---------------- Daily List / Favourites actions ---------------- */
+
 const addAllFavsBtn = $("addAllFavsButton");
 if (addAllFavsBtn) {
   addAllFavsBtn.addEventListener("click", () => {
@@ -1124,11 +1114,7 @@ if (saveUsualBtn) {
   });
 }
 
-/* ---------------- AI Budget Meal Builder ----------------
-   Diverse multi-option optimisation: evaluates 1–3 item combos of AVAILABLE
-   items within budget, enforces dish-pairing realism, and uses diversity
-   re-ranking (penalizing overlapping mains/drinks/categories) so every
-   suggestion feels genuinely different. Sold-out items are never suggested. */
+
 const SOUTH_IDS = new Set(["idli", "dosa", "kat-dosa", "uttappa"]);
 const SNACK_IDS = new Set(["kachori", "bhel", "dhokla", "pohe"]);
 const LUNCH_SIDE_IDS = new Set(["chapati", "bhajivati"]);
@@ -1171,7 +1157,7 @@ function comboTagline(combo, budget) {
 }
 
 function buildMealCandidates(budget, preference) {
-  // Available items only; water bottles are not a meal, so they are excluded.
+
   const available = MENU.filter(item => item.available && !item.id.startsWith("water"));
   const prefScore = item => {
     if (preference === "light")   return item.light * 3.5 - item.filling * 2.2;
@@ -1181,7 +1167,7 @@ function buildMealCandidates(budget, preference) {
     if (preference === "snack")   return (SNACK_IDS.has(item.id) ? 13 : item.category === "Breakfast" ? 3 : -4) + item.drink * 2.2;
     if (preference === "lunch")   return (item.category === "Lunch" ? 13 : -5) + item.drink * 1.5;
     if (preference === "cool")    return (item.id === "coldcoffee" ? 18 : item.light * 2.2) + (item.category === "Snacks" ? 4 : 0);
-    return item.light * 1.3 + item.filling * 1.8 + item.drink * 1.2; // balanced
+    return item.light * 1.3 + item.filling * 1.8 + item.drink * 1.2;
   };
 
   const candidates = [];
@@ -1190,14 +1176,14 @@ function buildMealCandidates(budget, preference) {
     if (total > budget || total === 0) return;
     const drinks = combo.filter(i => i.category === "Drinks");
     const foods = combo.filter(i => i.category !== "Drinks");
-    if (foods.length === 0) return;        // a meal needs at least one food item
-    if (drinks.length > 1) return;         // never suggest two drinks together
-    if (foods.filter(i => i.category === "Lunch" && i.filling >= 3).length > 1) return; // one lunch main only
+    if (foods.length === 0) return;
+    if (drinks.length > 1) return;
+    if (foods.filter(i => i.category === "Lunch" && i.filling >= 3).length > 1) return;
     const sides = foods.filter(i => LUNCH_SIDE_IDS.has(i.id));
-    if (sides.length && foods.some(i => i.category === "Breakfast" || i.category === "Snacks")) return; // sides pair with lunch
-    if (sides.length && foods.length === sides.length && !combo.some(i => i.id === "chapati" && combo.some(j => j.id === "bhajivati"))) return; // avoid lone bhaji vati or lone chapati
+    if (sides.length && foods.some(i => i.category === "Breakfast" || i.category === "Snacks")) return;
+    if (sides.length && foods.length === sides.length && !combo.some(i => i.id === "chapati" && combo.some(j => j.id === "bhajivati"))) return;
 
-    // Avoid pairing two heavy mains in 3-item combos
+
     const nonSideFoods = foods.filter(i => !LUNCH_SIDE_IDS.has(i.id));
     if (nonSideFoods.length > 1 && foods.some(i => i.category === "Lunch" && i.filling >= 3)) return;
     if (nonSideFoods.length > 2) return;
@@ -1205,10 +1191,10 @@ function buildMealCandidates(budget, preference) {
     const categories = new Set(combo.map(i => i.category)).size;
     const mainFilling = Math.max(...foods.map(i => i.filling));
     let score = combo.reduce((s, i) => s + prefScore(i) * 3.2 + i.popularity * 0.55, 0)
-      + (total / budget) * 18              // use budget nicely
-      + categories * 6                     // balanced plate
-      + mainFilling * 4                    // proper main item
-      - (combo.length === 3 ? 2 : 0);      // slight preference for clean pairs
+      + (total / budget) * 18
+      + categories * 6
+      + mainFilling * 4
+      - (combo.length === 3 ? 2 : 0);
 
     if (nonSideFoods.length === 2) score -= (preference === "filling" || total >= 70 ? 6 : 16);
     if (preference === "drink" && drinks.length === 0) score -= 45;
@@ -1219,7 +1205,7 @@ function buildMealCandidates(budget, preference) {
     if (preference === "filling" && mainFilling < 3 && total >= 50) score -= 18;
     if (preference === "light" && mainFilling >= 3) score -= 16;
 
-    // Gentle nudge to pair chapati + bhajivati as a classic mini-lunch
+
     if (combo.some(i => i.id === "chapati") && combo.some(i => i.id === "bhajivati")) score += 12;
 
     candidates.push({
@@ -1235,7 +1221,7 @@ function buildMealCandidates(budget, preference) {
     consider([available[i]]);
     for (let j = i + 1; j < available.length; j++) {
       consider([available[i], available[j]]);
-      // Allow realistic 3-item combos (e.g. main + side + drink, or lunch + chapati + chai)
+
       if (budget >= 55) {
         for (let k = j + 1; k < available.length; k++) {
           consider([available[i], available[j], available[k]]);
@@ -1250,7 +1236,7 @@ function buildMealOptions(budget, preference, count = 4, avoidSeen = false) {
   let pool = buildMealCandidates(budget, preference);
   if (!pool.length) return [];
 
-  // Prefer unseen combos on shuffle; reset history if we've explored most options
+
   if (avoidSeen) {
     const unseen = pool.filter(c => !seenComboKeys.has(c.key));
     if (unseen.length >= Math.min(2, count)) {
@@ -1274,7 +1260,7 @@ function buildMealOptions(budget, preference, count = 4, avoidSeen = false) {
       const foodIds = cand.combo.filter(it => it.category !== "Drinks").map(it => it.id);
       const cats = new Set(cand.combo.filter(it => it.category !== "Drinks").map(it => it.category));
 
-      // Strong diversity penalties so suggestions don't repeat the same dish or drink
+
       let penalty = 0;
       cand.combo.forEach(it => {
         const times = usedIds.get(it.id) || 0;
@@ -1283,7 +1269,7 @@ function buildMealOptions(budget, preference, count = 4, avoidSeen = false) {
       foodIds.forEach(fid => { if (usedMains.has(fid)) penalty += 22; });
       cats.forEach(cat => { penalty += (usedCats.get(cat) || 0) * 8; });
 
-      // Light jitter when shuffling so repeated presses feel fresh
+
       const jitter = avoidSeen ? Math.random() * 4 : 0;
       const adj = cand.score - penalty + jitter;
       if (adj > bestAdj) { bestAdj = adj; bestIdx = i; }
@@ -1391,9 +1377,9 @@ $("preferenceChips").addEventListener("click", event => {
 });
 $("buildMealButton").addEventListener("click", () => renderMeal(currentMealOptions.length > 0));
 
-/* ---------------- Orders & demo checkout ---------------- */
+
 const ORDER_PREP_MS = 20000;
-const ORDER_READY_DISPLAY_MS = 4000; // remove ready order 4s after it becomes Ready
+const ORDER_READY_DISPLAY_MS = 4000;
 const removingOrderTokens = new Set();
 let lastOrdersSignature = "";
 
@@ -1495,7 +1481,7 @@ $("checkoutButton").addEventListener("click", () => {
   document.getElementById("orders").scrollIntoView({ behavior: "smooth" });
 });
 
-/* Refresh "Preparing → Ready" and auto-remove Ready orders after 4 seconds */
+
 setInterval(() => {
   if (!orders.length) return;
   const now = Date.now();
@@ -1508,7 +1494,7 @@ setInterval(() => {
   if (signature !== lastOrdersSignature) renderOrders();
 }, 1000);
 
-/* ---------------- Theme switcher (default: Mango Light) ---------------- */
+
 const VALID_THEMES = ["mango", "sky", "lavender", "green", "coffee"];
 const THEME_NAMES = {
   mango: "Mango Light",
@@ -1562,7 +1548,7 @@ if (themeButton && themeMenu) {
   });
 }
 
-/* ---------------- Improvement markings toggle ---------------- */
+
 $("markingToggle").addEventListener("click", () => {
   const off = document.body.classList.toggle("markings-off");
   $("markingToggle").textContent = off ? "Markings: OFF" : "Markings: ON";
@@ -1570,9 +1556,6 @@ $("markingToggle").addEventListener("click", () => {
 });
 
 
-/* ---------------- Coffee opening animation ----------------
-   Clicking the animated coffee opens its related orders. Clicking a
-   related item name jumps to that item in the menu and highlights it. */
 function setCategory(category) {
   activeCategory = category;
   document.querySelectorAll("#categoryChips .filter-chip").forEach(c =>
@@ -1627,21 +1610,19 @@ if (coffeeStage && coffeeOrders) {
   });
 }
 
-/* ---------------- GSAP animations ---------------- */
+
 function initAnimations() {
   if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   gsap.registerPlugin(window.ScrollTrigger);
 
-  // Opening: animate outer stage cleanly without conflicting with ScrollTrigger
-  // tweens on inner coffee SVG layers.
+
   gsap.from(".hero-copy > *", { y: 16, opacity: 0, duration: .55, stagger: .06, ease: "power2.out", clearProps: "transform" });
   const coffeeIntro = gsap.timeline({ defaults: { ease: "power2.out" } });
   coffeeIntro
     .from(".coffee-stage", { y: 24, opacity: 0, duration: .6, clearProps: "transform" })
     .from(".float-card", { y: 12, opacity: 0, duration: .45, stagger: .08, clearProps: "transform" }, "-=.3");
 
-  // Scroll-linked coffee animation: begins immediately as you scroll past the header
-  // on both desktop and mobile, with clear parallax depth and zero tween conflicts.
+
   const getHeaderOffset = () => {
     const header = document.querySelector(".site-header");
     return header ? Math.ceil(header.getBoundingClientRect().height) : 70;
@@ -1676,7 +1657,7 @@ function initAnimations() {
   });
 }
 
-/* ---------------- Init ---------------- */
+
 applyTheme(store.get("theme", "mango"), false);
 selectCounter(selectedCounter, false);
 pruneExpiredOrders();

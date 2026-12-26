@@ -1,6 +1,3 @@
-/* JevanMitra — bright, light & appetizing canteen theme
-   Palette: sunlit ivory, fresh mango-coral, soft peach, sky & honey pastels.
-   Flat colours only: no heavy dark tones, neon gradients or blur. */
 :root,
 :root[data-theme="mango"] {
   --bg: #fffaf5;
@@ -124,7 +121,7 @@ a { color: var(--teal-dark); }
 button { font-family: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 8px; }
 
-/* ---------- Buttons (theme-matched) ---------- */
+
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
   border: 1px solid transparent; border-radius: 10px; font-weight: 650; text-decoration: none;
@@ -155,7 +152,7 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--surface); font-weight: 700; color: var(--muted);
 }
 
-/* ---------- Header ---------- */
+
 .site-header {
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
@@ -176,7 +173,7 @@ button { font-family: inherit; cursor: pointer; }
 .main-nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
 .main-nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
 .main-nav a:hover { color: var(--teal); }
-/* About link: neon border highlight matched to the green/ochre theme */
+
 .main-nav a.nav-about-highlight {
   color: var(--teal-dark);
   background: var(--surface-soft);
@@ -238,7 +235,7 @@ button { font-family: inherit; cursor: pointer; }
   display: inline-grid; place-items: center;
 }
 
-/* ---------- Layout / sections ---------- */
+
 main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) 3rem; }
 .section { padding: 2.6rem 0 .6rem; scroll-margin-top: 90px; }
 .section-head {
@@ -248,7 +245,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) 3rem
 .section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 .section-head p { color: var(--muted); max-width: 640px; margin: 0; }
 
-/* Improvement markings: dashed amber outline label on every changed area */
+
 .marking {
   display: inline-flex; align-items: center; gap: .3rem;
   font-size: .72rem; font-weight: 800; letter-spacing: .04em;
@@ -259,7 +256,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) 3rem
 .marking-new { color: #3f4470; background: var(--violet-soft); border-color: #b9bcd4; }
 body.markings-off .marking { display: none; }
 
-/* ---------- Top tags (menu + order cards) ---------- */
+
 .top-tag {
   position: absolute; top: 12px; left: 12px; z-index: 2;
   font-size: .68rem; font-weight: 750; letter-spacing: .045em; text-transform: uppercase;
@@ -279,7 +276,7 @@ body.markings-off .marking { display: none; }
 .tag-ready { background: #fff6de; color: #9c660e; border-color: #f2dc9b; }
 .tag-counter { background: #fff3ea; color: #b5501a; border-color: #f5d3bc; }
 
-/* ---------- Hero ---------- */
+
 .hero {
   display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.5rem; align-items: center;
   padding: clamp(2.2rem, 6vw, 4.2rem) 0 1.5rem;
@@ -294,7 +291,7 @@ body.markings-off .marking { display: none; }
 .hero-stats strong { font-family: var(--font-head); font-size: 1.5rem; color: var(--teal-dark); }
 .hero-stats span { color: var(--muted); font-size: .85rem; font-weight: 600; }
 
-/* Italian café opening animation — flat, professional colours, no neon glow */
+
 .hero-visual { display: flex; flex-direction: column; gap: .9rem; }
 .coffee-stage {
   position: relative; overflow: hidden; text-align: center; width: 100%;
@@ -353,7 +350,7 @@ body.markings-off .marking { display: none; }
 .chip-mint { background: var(--teal-soft); color: var(--teal-dark); }
 .chip-amber { background: var(--amber-soft); color: #6b4508; }
 
-/* ---------- Counter selector ---------- */
+
 .counter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
 .counter-card {
   position: relative; text-align: left; background: var(--surface);
@@ -369,7 +366,7 @@ body.markings-off .marking { display: none; }
 .counter-check { margin-top: .6rem; font-weight: 800; color: var(--teal-dark); font-size: .88rem; }
 .counter-card:not(.is-selected) .counter-check { color: var(--muted); }
 
-/* ---------- Menu tools ---------- */
+
 .menu-tools {
   display: flex; gap: .8rem; flex-wrap: wrap; align-items: center;
   background: var(--surface-soft); border: 1.5px solid var(--accent-border); border-radius: 16px;
@@ -407,7 +404,7 @@ body.markings-off .marking { display: none; }
 }
 .result-info { color: var(--muted); font-weight: 600; font-size: .92rem; min-height: 1.4em; }
 
-/* ---------- Menu cards ---------- */
+
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 1.15rem; }
 .menu-card {
   position: relative; background: var(--surface); border: 1px solid var(--line);
@@ -439,7 +436,7 @@ body.markings-off .marking { display: none; }
 .qty-value { min-width: 28px; text-align: center; font-weight: 800; }
 .add-btn { padding: .68rem 1.35rem; min-height: 46px; }
 
-/* ---------- AI builder ---------- */
+
 .ai-panel {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem;
   background: var(--surface);
@@ -487,7 +484,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); height: 34px; }
 .combo-total { display: flex; justify-content: space-between; font-family: var(--font-head); font-size: 1.2rem; font-weight: 800; padding: .9rem 0 .3rem; }
 .combo-remaining { color: var(--teal-dark); font-weight: 700; margin-bottom: 1rem; }
 
-/* ---------- Orders ---------- */
+
 .orders-list { display: grid; gap: 1rem; }
 .order-card {
   position: relative; background: var(--surface); border: 1px solid var(--line);
@@ -535,7 +532,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); height: 34px; }
 .fav-toggle:hover { border-color: var(--rose); color: var(--rose); transform: scale(1.06); }
 .fav-toggle.is-saved { color: var(--rose); background: var(--rose-soft); border-color: #e8c6cc; }
 
-/* ---------- Daily Eating List & Favourites ---------- */
+
 .fav-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -591,7 +588,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); height: 34px; }
 }
 .fav-empty-actions { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; }
 
-/* ---------- Improvements / empty states / footer ---------- */
+
 .improve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1rem; }
 .improve-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 2.6rem 1.2rem 1.1rem; }
 .improve-card p { color: var(--muted); margin: 0; }
@@ -606,7 +603,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); height: 34px; }
 .site-footer strong { font-family: var(--font-head); color: var(--ink); font-size: 1.1rem; }
 .site-footer small { max-width: 760px; }
 
-/* ---------- Cart drawer ---------- */
+
 .overlay { position: fixed; inset: 0; background: rgba(38, 30, 26, .45); z-index: 60; }
 .cart-drawer {
   position: fixed; top: 0; right: 0; z-index: 70; height: 100dvh; width: min(420px, 94vw);
@@ -634,7 +631,6 @@ input[type="range"] { width: 100%; accent-color: var(--teal); height: 34px; }
 .cart-note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: .6rem; }
 
 
-/* ---------- Top-right crisp card pop-up (no blur, warm canteen palette) ---------- */
 .cart-popup {
   --popup-accent: var(--teal);
   --popup-accent-soft: var(--teal-soft);
@@ -891,7 +887,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); height: 34px; }
 }
 .cart-popup.is-soldout .cart-popup-art { filter: grayscale(.65); opacity: .82; }
 
-/* ---------- Toast ---------- */
+
 .toast {
   position: fixed; left: 0; right: 0; margin-inline: auto; width: fit-content; bottom: 24px; z-index: 90;
   background: var(--teal-dark); color: #fff; font-weight: 700;
@@ -899,7 +895,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); height: 34px; }
   max-width: 92vw; text-align: center;
 }
 
-/* ---------- Responsive ---------- */
+
 @media (max-width: 1080px) {
   .main-nav { gap: .75rem; }
   .main-nav a { font-size: .9rem; }
@@ -910,7 +906,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); height: 34px; }
   .ai-panel { grid-template-columns: 1fr; }
   .main-nav { display: none; }
 }
-/* Mobile: minimal content, fresh air, one clear action at a time */
+
 @media (max-width: 640px) {
   body { background: var(--bg); }
   main { padding: 0 1rem calc(2.5rem + env(safe-area-inset-bottom, 0px)); }
